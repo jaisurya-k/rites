@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project.title }} - Project Board</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .project-header {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .project-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .meta-item i {
+            color: var(--primary);
+        }
+
+        .project-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-ai {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-ai:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .kanban-column {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .column-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-count {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .task-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .task-card.high-priority {
+            border-left-color: #ef4444;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.03) 0%, rgba(239, 68, 68, 0.01) 100%);
+        }
+
+        .task-card.medium-priority {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.03) 0%, rgba(245, 158, 11, 0.01) 100%);
+        }
+
+        .task-card.low-priority {
+            border-left-color: #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(16, 185, 129, 0.01) 100%);
+        }
+
+        .task-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .task-description {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .task-assigned {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .priority-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .priority-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-low {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .task-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .skill-tag {
+            padding: 4px 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 1200px) {
+            .kanban-board {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .project-header {
+                padding: 20px;
+            }
+
+            .project-title {
+                font-size: 1.5rem;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>🚀</span>
+            <span>AI Work Sync</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('team_dashboard', team_id=team_id) }}"><i class="fas fa-arrow-left"></i> Back to Team</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="project-header">
+            <h1 class="project-title"><i class="fas fa-clipboard-list"></i> {{ project.title }}</h1>
+            <div class="project-meta">
+                <span class="meta-item">
+                    <i class="fas fa-chart-line"></i>
+                    {{ project.status }}
+                </span>
+                <span class="meta-item">
+                    <i class="fas fa-bolt"></i>
+                    {{ project.complexity }}
+                </span>
+                <span class="meta-item">
+                    <i class="fas fa-tasks"></i>
+                    {{ tasks.todo|length + tasks.in_progress|length + tasks.completed|length }} Total Tasks
+                </span>
+            </div>
+            <p class="project-description">{{ project.description }}</p>
+            <div class="action-bar">
+                <button onclick="openAddTaskModal()" class="btn btn-success">
+                    <i class="fas fa-plus"></i>
+                    Add Task
+                </button>
+                <a href="{{ url_for('ai_task_assignment', team_id=team_id, project_id=project.id) }}"
+                   class="btn btn-ai"
+                   onclick="return confirm('AI will automatically assign unassigned tasks based on team member skills. Continue?')">
+                    <i class="fas fa-sparkles"></i>
+                    AI Auto-Assign Tasks
+                </a>
+                <a href="{{ url_for('team_chat', team_id=team_id) }}" class="btn btn-primary">
+                    <i class="fas fa-comments"></i>
+                    Team Chat
+                </a>
+            </div>
+        </div>
+
+        <div class="kanban-board">
+            <!-- To-Do Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <span class="column-title">
+                        <i class="fas fa-list-ul"></i> To-Do
+                    </span>
+                    <span class="task-count">{{ tasks.todo|length }}</span>
+                </div>
+                <div class="task-list">
+                    {% if tasks.todo %}
+                        {% for task in tasks.todo %}
+                        <div class="task-card {{ task.priority|lower }}-priority">
+                            <div class="task-title">{{ task.title }}</div>
+                            {% if task.description %}
+                            <div class="task-description">{{ task.description[:100] }}...</div>
+                            {% endif %}
+                            {% if task.required_skills %}
+                            <div class="task-skills">
+                                {% for skill in task.required_skills[:4] %}
+                                <span class="skill-tag">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="task-meta">
+                                <span class="task-assigned">
+                                    <i class="fas fa-user"></i>
+                                    {{ task.assigned_name }}
+                                </span>
+                                <span class="priority-badge priority-{{ task.priority|lower }}">{{ task.priority }}</span>
+                            </div>
+                            <div class="task-actions">
+                                <a href="{{ url_for('update_task_status', task_id=task.id, status='In Progress', team_id=team_id, project_id=project.id) }}"
+                                   class="btn btn-primary btn-small">
+                                    <i class="fas fa-play"></i> Start
+                                </a>
+                                <button onclick="openAssignModal({{ task.id }}, '{{ task.title }}')"
+                                        class="btn btn-success btn-small">
+                                    <i class="fas fa-user-plus"></i> Assign
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">✅</div>
+                            <div class="empty-text">No tasks to do</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- In Progress Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <span class="column-title">
+                        <i class="fas fa-spinner"></i> In Progress
+                    </span>
+                    <span class="task-count">{{ tasks.in_progress|length }}</span>
+                </div>
+                <div class="task-list">
+                    {% if tasks.in_progress %}
+                        {% for task in tasks.in_progress %}
+                        <div class="task-card {{ task.priority|lower }}-priority">
+                            <div class="task-title">{{ task.title }}</div>
+                            {% if task.description %}
+                            <div class="task-description">{{ task.description[:100] }}...</div>
+                            {% endif %}
+                            {% if task.required_skills %}
+                            <div class="task-skills">
+                                {% for skill in task.required_skills[:4] %}
+                                <span class="skill-tag">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="task-meta">
+                                <span class="task-assigned">
+                                    <i class="fas fa-user"></i>
+                                    {{ task.assigned_name }}
+                                </span>
+                                <span class="priority-badge priority-{{ task.priority|lower }}">{{ task.priority }}</span>
+                            </div>
+                            <div class="task-actions">
+                                <a href="{{ url_for('update_task_status', task_id=task.id, status='To-Do', team_id=team_id, project_id=project.id) }}"
+                                   class="btn btn-primary btn-small">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </a>
+                                <a href="{{ url_for('update_task_status', task_id=task.id, status='Completed', team_id=team_id, project_id=project.id) }}"
+                                   class="btn btn-success btn-small">
+                                    <i class="fas fa-check"></i> Complete
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">🔄</div>
+                            <div class="empty-text">No tasks in progress</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Completed Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <span class="column-title">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </span>
+                    <span class="task-count">{{ tasks.completed|length }}</span>
+                </div>
+                <div class="task-list">
+                    {% if tasks.completed %}
+                        {% for task in tasks.completed %}
+                        <div class="task-card {{ task.priority|lower }}-priority" style="opacity: 0.8;">
+                            <div class="task-title">{{ task.title }}</div>
+                            {% if task.description %}
+                            <div class="task-description">{{ task.description[:100] }}...</div>
+                            {% endif %}
+                            {% if task.required_skills %}
+                            <div class="task-skills">
+                                {% for skill in task.required_skills[:4] %}
+                                <span class="skill-tag">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="task-meta">
+                                <span class="task-assigned">
+                                    <i class="fas fa-user"></i>
+                                    {{ task.assigned_name }}
+                                </span>
+                                <span class="priority-badge priority-{{ task.priority|lower }}">{{ task.priority }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">🎯</div>
+                            <div class="empty-text">No completed tasks yet</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">
+                <i class="fas fa-plus-circle"></i>
+                Add New Task
+            </h2>
+            <form method="POST" action="{{ url_for('add_task', team_id=team_id, project_id=project.id) }}">
+                <div class="form-group">
+                    <label for="task_title">Task Title *</label>
+                    <input type="text" id="task_title" name="task_title" required placeholder="e.g., Design user login page">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="What needs to be done?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-plus"></i>
+                        Add Task
+                    </button>
+                    <button type="button" onclick="closeAddTaskModal()" class="btn btn-primary">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Assign Task Modal -->
+    <div id="assignModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">
+                <i class="fas fa-user-plus"></i>
+                Assign Task
+            </h2>
+            <p id="assignTaskName" style="color: var(--gray); margin-bottom: 20px; font-weight: 500;"></p>
+            <form id="assignForm" method="GET">
+                <div class="form-group">
+                    <label for="member_select">Assign To</label>
+                    <select id="member_select" name="member_id" required>
+                        <option value="">Select team member...</option>
+                        {% for member in team_members %}
+                        <option value="{{ member.id }}">{{ member.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i>
+                        Assign
+                    </button>
+                    <button type="button" onclick="closeAssignModal()" class="btn btn-primary">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openAddTaskModal() {
+            document.getElementById('addTaskModal').classList.add('active');
+        }
+
+        function closeAddTaskModal() {
+            document.getElementById('addTaskModal').classList.remove('active');
+        }
+
+        function openAssignModal(taskId, taskTitle) {
+            document.getElementById('assignTaskName').textContent = 'Task: ' + taskTitle;
+            const form = document.getElementById('assignForm');
+            form.action = '/assign_task/' + taskId + '/0?team_id={{ team_id }}&project_id={{ project.id }}';
+            form.onsubmit = function(e) {
+                e.preventDefault();
+                const memberId = document.getElementById('member_select').value;
+                if (memberId) {
+                    window.location.href = '/assign_task/' + taskId + '/' + memberId + '?team_id={{ team_id }}&project_id={{ project.id }}';
+                }
+            };
+            document.getElementById('assignModal').classList.add('active');
+        }
+
+        function closeAssignModal() {
+            document.getElementById('assignModal').classList.remove('active');
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Close modals on ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeAddTaskModal();
+                closeAssignModal();
+            }
+        });
+    </script>
+</body>
+</html>

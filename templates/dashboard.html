@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Work Sync Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fc;
+            color: #2d3748;
+            font-size: 14px;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Gradient Orbs */
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.4;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            top: 30%;
+            left: 70%;
+            animation-delay: 6s;
+        }
+
+        .orb-4 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            top: 70%;
+            left: 10%;
+            animation-delay: 9s;
+        }
+
+        .orb-5 {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            top: 20%;
+            left: 50%;
+            animation-delay: 12s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(20px, -20px) scale(1.05);
+            }
+            50% {
+                transform: translate(-15px, -40px) scale(0.95);
+            }
+            75% {
+                transform: translate(25px, -25px) scale(1.02);
+            }
+        }
+
+        /* Geometric Grid */
+        .geometric-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Floating Particles */
+        .particle-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(99, 102, 241, 0.6);
+            border-radius: 50%;
+            animation: particleFloat 8s infinite ease-in-out;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translate(100px, -100px);
+            }
+        }
+
+        /* Wave Lines */
+        .wave-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(99, 102, 241, 0.3) 50%,
+                transparent 100%);
+            animation: waveMove 10s infinite linear;
+        }
+
+        .wave-line-1 {
+            top: 20%;
+            width: 100%;
+            animation-delay: 0s;
+        }
+
+        .wave-line-2 {
+            top: 50%;
+            width: 100%;
+            animation-delay: 3s;
+        }
+
+        .wave-line-3 {
+            top: 80%;
+            width: 100%;
+            animation-delay: 6s;
+        }
+
+        @keyframes waveMove {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Pulse Circles */
+        .pulse-circle {
+            position: absolute;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50%;
+            animation: pulse 4s infinite ease-out;
+        }
+
+        .pulse-1 {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .pulse-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .pulse-3 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Floating Shapes */
+        .floating-shape {
+            position: absolute;
+            background: rgba(99, 102, 241, 0.1);
+            animation: shapeFloat 12s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 60px;
+            height: 60px;
+            top: 15%;
+            left: 10%;
+            border-radius: 20px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 40px;
+            height: 40px;
+            top: 75%;
+            left: 85%;
+            border-radius: 50%;
+            animation-delay: 4s;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 40px;
+            top: 50%;
+            left: 15%;
+            border-radius: 40px;
+            animation-delay: 8s;
+        }
+
+        @keyframes shapeFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+            }
+        }
+
+        /* Dot Network */
+        .dot-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 50%;
+        }
+
+        .connection {
+            position: absolute;
+            height: 1px;
+            background: rgba(99, 102, 241, 0.1);
+            transform-origin: left;
+        }
+
+        /* Main Content Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 16px 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.2s;
+            padding: 8px 14px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+            background: #f0f2ff;
+        }
+
+        .nav-links a.active {
+            color: #6366f1;
+            background: #f0f2ff;
+            font-weight: 600;
+        }
+
+        .nav-links a.featured {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        .nav-links a.collab {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            position: relative;
+        }
+
+        .nav-links a.collab::after {
+            content: 'NEW';
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ef4444;
+            color: white;
+            font-size: 9px;
+            padding: 2px 5px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .notification-bell:hover {
+            background: #f0f2ff;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .user-menu {
+            position: relative;
+            margin-left: 16px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 1px solid #e2e8f0;
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .user-dropdown.active {
+            display: block;
+        }
+
+        .user-dropdown-header {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .user-dropdown-name {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .user-dropdown-email {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .user-dropdown-item {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #4a5568;
+            text-decoration: none;
+            transition: background 0.2s;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .user-dropdown-item:hover {
+            background: #f8fafc;
+        }
+
+        .user-dropdown-item:last-child {
+            border-top: 1px solid #e2e8f0;
+            color: #ef4444;
+        }
+
+        .user-dropdown-item:last-child:hover {
+            background: #fef2f2;
+        }
+
+        .user-dropdown-icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .welcome-content {
+            flex: 1;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            color: #1a202c;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .welcome-subtitle {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .interests-text {
+            margin-top: 8px;
+            color: #4a5568;
+            font-size: 13px;
+        }
+
+        .notification-preview {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 16px;
+            width: 300px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .preview-title {
+            font-weight: 600;
+            color: #0369a1;
+            font-size: 13px;
+        }
+
+        .preview-badge {
+            background: #6366f1;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .preview-message {
+            color: #0c4a6e;
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .preview-time {
+            color: #64748b;
+            font-size: 10px;
+            text-align: right;
+        }
+
+        .stats-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            top: -15px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .stat-sublabel {
+            font-size: 10px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            color: #1a202c;
+            font-weight: 600;
+        }
+
+        .see-all {
+            color: #6366f1;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .see-all:hover {
+            text-decoration: underline;
+        }
+
+        .section-title {
+            color: #1a202c;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .learning-box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .learning-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .learning-title {
+            font-size: 14px;
+            color: #1a202c;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .learning-desc {
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+        }
+
+        .project-name {
+            color: #1a202c;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .project-date {
+            color: #718096;
+            font-size: 11px;
+        }
+
+        .project-status {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status-completed {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .status-progress {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .balance-label {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            color: #1a202c;
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .activity-time {
+            color: #718096;
+            font-size: 11px;
+        }
+
+        .activity-count {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 14px;
+        }
+
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .action-card {
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-card:nth-child(1) {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .action-card:nth-child(2) {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+
+        .action-card:nth-child(3) {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .action-card:nth-child(4) {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+        }
+
+        .action-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .action-name {
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .action-desc {
+            color: #718096;
+            font-size: 11px;
+        }
+
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .flash-message {
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .flash-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .flash-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .flash-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .flash-info {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Enhanced Analytics Showcase */
+        .analytics-showcase {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .analytics-header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .analytics-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .analytics-subtitle {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        /* Animated Chart Bars */
+        .chart-container {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 30px;
+            height: 150px;
+            z-index: 10;
+        }
+
+        .chart-bar {
+            position: relative;
+            width: 60px;
+            background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 8px 8px 0 0;
+            animation: barGrow 1.5s ease-out forwards;
+            transform-origin: bottom;
+            box-shadow: 0 -4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        @keyframes barGrow {
+            from {
+                height: 0;
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .chart-bar:nth-child(1) {
+            height: 70%;
+            animation-delay: 0.1s;
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .chart-bar:nth-child(2) {
+            height: 90%;
+            animation-delay: 0.2s;
+            background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        .chart-bar:nth-child(3) {
+            height: 60%;
+            animation-delay: 0.3s;
+            background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .chart-bar:nth-child(4) {
+            height: 85%;
+            animation-delay: 0.4s;
+            background: linear-gradient(180deg, #a855f7 0%, #9333ea 100%);
+        }
+
+        .chart-bar:nth-child(5) {
+            height: 75%;
+            animation-delay: 0.5s;
+            background: linear-gradient(180deg, #ec4899 0%, #db2777 100%);
+        }
+
+        .bar-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: 700;
+            color: #1a202c;
+            white-space: nowrap;
+        }
+
+        .bar-name {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #718096;
+            white-space: nowrap;
+        }
+
+        /* Floating Data Particles */
+        .data-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            animation: particleFloat 4s ease-in-out infinite;
+            opacity: 0.6;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(20px, -20px) scale(1.2);
+            }
+            50% {
+                transform: translate(-15px, -40px) scale(0.8);
+            }
+            75% {
+                transform: translate(25px, -25px) scale(1.1);
+            }
+        }
+
+        .data-particle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .data-particle:nth-child(2) { top: 20%; left: 80%; animation-delay: 0.5s; }
+        .data-particle:nth-child(3) { top: 50%; left: 15%; animation-delay: 1s; }
+        .data-particle:nth-child(4) { top: 60%; left: 85%; animation-delay: 1.5s; }
+        .data-particle:nth-child(5) { top: 80%; left: 20%; animation-delay: 2s; }
+        .data-particle:nth-child(6) { top: 30%; left: 90%; animation-delay: 2.5s; }
+
+        /* Connection Lines */
+        .connection-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg,
+                rgba(99, 102, 241, 0) 0%,
+                rgba(99, 102, 241, 0.5) 50%,
+                rgba(99, 102, 241, 0) 100%);
+            animation: lineGrow 3s ease-in-out infinite;
+            transform-origin: left;
+        }
+
+        @keyframes lineGrow {
+            0%, 100% {
+                width: 0;
+                opacity: 0;
+            }
+            50% {
+                width: 200px;
+                opacity: 1;
+            }
+        }
+
+        .connection-line:nth-child(1) {
+            top: 15%;
+            left: 12%;
+            animation-delay: 0s;
+            transform: rotate(-20deg);
+        }
+
+        .connection-line:nth-child(2) {
+            top: 40%;
+            left: 70%;
+            animation-delay: 1s;
+            transform: rotate(15deg);
+        }
+
+        .connection-line:nth-child(3) {
+            top: 70%;
+            left: 20%;
+            animation-delay: 2s;
+            transform: rotate(-10deg);
+        }
+
+        /* Pulse Rings */
+        .pulse-ring {
+            position: absolute;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50%;
+            animation: pulseRing 3s ease-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                width: 20px;
+                height: 20px;
+                opacity: 1;
+            }
+            100% {
+                width: 100px;
+                height: 100px;
+                opacity: 0;
+            }
+        }
+
+        .pulse-ring:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .pulse-ring:nth-child(2) {
+            top: 60%;
+            left: 80%;
+            animation-delay: 1s;
+        }
+
+        .pulse-ring:nth-child(3) {
+            top: 80%;
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        /* Metric Cards at Bottom */
+        .metric-cards {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+            z-index: 10;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            animation: cardSlideIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .metric-card:nth-child(1) { animation-delay: 0.6s; }
+        .metric-card:nth-child(2) { animation-delay: 0.8s; }
+        .metric-card:nth-child(3) { animation-delay: 1s; }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6366f1;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .empty-state-text {
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: transform 0.2s;
+        }
+
+        .empty-state-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 1px solid #e2e8f0;
+            z-index: 1000;
+            display: none;
+        }
+
+        .notification-dropdown.active {
+            display: block;
+        }
+
+        .dropdown-header {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-title {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 14px;
+        }
+
+        .dropdown-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dropdown-action {
+            background: none;
+            border: none;
+            color: #6366f1;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .dropdown-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f8fafc;
+        }
+
+        .dropdown-item.unread {
+            background: #f0f9ff;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 12px;
+            flex: 1;
+        }
+
+        .item-time {
+            color: #94a3b8;
+            font-size: 10px;
+            white-space: nowrap;
+            margin-left: 8px;
+        }
+
+        .item-message {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .item-type {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #e2e8f0;
+            color: #475569;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .dropdown-footer {
+            padding: 12px 16px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .view-all-link {
+            color: #6366f1;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Learning Calendar Styles */
+        .calendar-icon {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            font-size: 18px;
+        }
+
+        .calendar-icon:hover {
+            background: #f0f2ff;
+        }
+
+        .calendar-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .calendar-container {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .calendar-modal.active .calendar-container {
+            transform: scale(1);
+        }
+
+        .calendar-header {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calendar-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .calendar-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .calendar-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .calendar-content {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            max-height: calc(90vh - 80px);
+            overflow-y: auto;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            color: #4a5568;
+            padding: 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background: #f7fafc;
+            border-color: #6366f1;
+        }
+
+        .calendar-day.empty {
+            background: #f8fafc;
+            cursor: default;
+        }
+
+        .calendar-day.empty:hover {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+        }
+
+        .calendar-day.today {
+            background: #f0f9ff;
+            border-color: #0ea5e9;
+        }
+
+        .calendar-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #6366f1;
+        }
+
+        .calendar-day.has-event.learning::after {
+            background: #3b82f6;
+        }
+
+        .calendar-day.has-event.project::after {
+            background: #f59e0b;
+        }
+
+        .calendar-day.has-event.review::after {
+            background: #10b981;
+        }
+
+        .calendar-day.has-event.deadline::after {
+            background: #ef4444;
+        }
+
+        .calendar-day.has-event.completed::after {
+            background: #10b981;
+        }
+
+        .calendar-day-number {
+            font-size: 12px;
+            font-weight: 500;
+            color: #1a202c;
+        }
+
+        .calendar-day.empty .calendar-day-number {
+            color: #cbd5e0;
+        }
+
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .calendar-nav-btn {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+        }
+
+        .calendar-nav-btn:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        .calendar-month {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 16px;
+        }
+
+        .calendar-sidebar {
+            border-left: 1px solid #e2e8f0;
+            padding-left: 20px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 24px;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 12px;
+        }
+
+        .event-form {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 4px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #6366f1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4f46e5;
+        }
+
+        .btn-secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #edf2f7;
+        }
+
+        .events-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .event-item {
+            padding: 12px;
+            border-radius: 8px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .event-item:hover {
+            border-color: #6366f1;
+        }
+
+        .event-item.learning {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .event-item.project {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .event-item.review {
+            border-left: 4px solid #10b981;
+        }
+
+        .event-item.deadline {
+            border-left: 4px solid #ef4444;
+        }
+
+        .event-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .event-date {
+            font-size: 10px;
+            color: #718096;
+        }
+
+        .event-description {
+            font-size: 11px;
+            color: #4a5568;
+            margin-top: 4px;
+        }
+
+        .streak-counter {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .streak-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #d97706;
+            margin-bottom: 4px;
+        }
+
+        .streak-label {
+            font-size: 12px;
+            color: #92400e;
+            font-weight: 600;
+        }
+
+        .streak-fire {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .daily-reminder {
+            background: #f0f9ff;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid #bae6fd;
+        }
+
+        .reminder-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #0369a1;
+            margin-bottom: 8px;
+        }
+
+        .reminder-item {
+            font-size: 11px;
+            color: #0c4a6e;
+            padding: 6px 0;
+            border-bottom: 1px solid #e0f2fe;
+        }
+
+        .reminder-item:last-child {
+            border-bottom: none;
+        }
+
+        .progress-summary {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .progress-stat {
+            text-align: center;
+        }
+
+        .progress-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #6366f1;
+        }
+
+        .progress-label {
+            font-size: 10px;
+            color: #718096;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 1200px) {
+            .container { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+            .welcome-section { flex-direction: column; }
+            .notification-preview { width: 100%; margin-top: 16px; }
+            .calendar-content { grid-template-columns: 1fr; }
+            .calendar-sidebar { border-left: none; border-top: 1px solid #e2e8f0; padding-left: 0; padding-top: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 20px; }
+            .nav-links { width: 100%; justify-content: center; margin-top: 10px; }
+            .user-menu { margin-left: 0; }
+            .container { padding: 16px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .learning-grid { grid-template-columns: 1fr; }
+            .analytics-showcase { height: 250px; padding: 30px 20px; }
+            .chart-container { gap: 15px; }
+            .chart-bar { width: 40px; }
+            .metric-cards { flex-direction: column; gap: 8px; }
+            .notification-dropdown { width: 300px; right: -50px; }
+            .calendar-container { width: 95%; }
+            .calendar-grid { gap: 4px; }
+            .calendar-day { padding: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <!-- Gradient Orbs -->
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="gradient-orb orb-4"></div>
+        <div class="gradient-orb orb-5"></div>
+
+        <!-- Geometric Grid -->
+        <div class="geometric-grid"></div>
+
+        <!-- Floating Particles -->
+        <div class="particle-container" id="particleContainer"></div>
+
+        <!-- Wave Lines -->
+        <div class="wave-line wave-line-1"></div>
+        <div class="wave-line wave-line-2"></div>
+        <div class="wave-line wave-line-3"></div>
+
+        <!-- Pulse Circles -->
+        <div class="pulse-circle pulse-1"></div>
+        <div class="pulse-circle pulse-2"></div>
+        <div class="pulse-circle pulse-3"></div>
+
+        <!-- Floating Shapes -->
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+
+        <!-- Dot Network -->
+        <div class="dot-network" id="dotNetwork"></div>
+    </div>
+
+    <!-- Flash Messages Container -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {% if category == 'success' %} <i class="fas fa-check-circle"></i>
+                        {% elif category == 'danger' %} <i class="fas fa-exclamation-circle"></i>
+                        {% elif category == 'warning' %} <i class="fas fa-exclamation-triangle"></i>
+                        {% else %} <i class="fas fa-info-circle"></i> {% endif %}
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-rocket"></i> AI Work Sync</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="{{ url_for('learning_tracker') }}"><i class="fas fa-book"></i> Add Learning</a>
+            <a href="{{ url_for('course_view') }}"><i class="fas fa-graduation-cap"></i> My Courses</a>
+            <a href="{{ url_for('project_tracker') }}"><i class="fas fa-tasks"></i> Add Project</a>
+            <a href="{{ url_for('project_view') }}"><i class="fas fa-project-diagram"></i> My Projects</a>
+            <a href="{{ url_for('visual_map') }}" class="featured"><i class="fas fa-brain"></i> Knowledge Map</a>
+            <a href="{{ url_for('collaborative_workspace') }}" class="collab"><i class="fas fa-users"></i> Teams</a>
+            <a href="{{ url_for('ai_mentor') }}"><i class="fas fa-robot"></i> AI Mentor</a>
+            <div class="calendar-icon" id="calendarIcon"><i class="fas fa-calendar-alt"></i></div>
+            <a href="{{ url_for('notifications') }}" class="notification-bell" id="notificationBell">
+                <i class="fas fa-bell"></i>
+                {% if unread_notifications > 0 %}
+                <span class="notification-count">{{ unread_notifications }}</span>
+                {% endif %}
+            </a>
+        </div>
+        <div class="user-menu">
+            <div class="user-avatar" id="userAvatar">{{ name[0] if name else 'U' }}</div>
+            <div class="user-dropdown" id="userDropdown">
+                <div class="user-dropdown-header">
+                    <div class="user-dropdown-name">{{ name }}</div>
+                    <div class="user-dropdown-email">{{ user_email }}</div>
+                </div>
+                <a href="{{ url_for('dashboard') }}" class="user-dropdown-item">
+                    <span class="user-dropdown-icon"><i class="fas fa-user"></i></span>
+                    Profile
+                </a>
+                <a href="{{ url_for('notification_settings') }}" class="user-dropdown-item">
+                    <span class="user-dropdown-icon"><i class="fas fa-cog"></i></span>
+                    Settings
+                </a>
+                <a href="{{ url_for('logout') }}" class="user-dropdown-item">
+                    <span class="user-dropdown-icon"><i class="fas fa-sign-out-alt"></i></span>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Learning Calendar Modal -->
+    <div class="calendar-modal" id="calendarModal">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <div class="calendar-title"><i class="fas fa-calendar-alt"></i> Interactive Learning Calendar</div>
+                <button class="calendar-close" id="calendarClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="calendar-content">
+                <div class="calendar-main">
+                    <div class="calendar-controls">
+                        <div class="calendar-nav">
+                            <button class="calendar-nav-btn" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                            <button class="calendar-nav-btn" id="todayBtn">Today</button>
+                            <button class="calendar-nav-btn" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-month" id="currentMonth">November 2024</div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar days will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="calendar-sidebar">
+                    <div class="sidebar-section">
+                        <div class="sidebar-title">Add New Event</div>
+                        <div class="event-form">
+                            <div class="form-group">
+                                <label class="form-label">Event Title</label>
+                                <input type="text" class="form-input" id="eventTitle" placeholder="e.g., Complete Flask course">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Event Type</label>
+                                <select class="form-select" id="eventType">
+                                    <option value="learning"><i class="fas fa-book"></i> Learning</option>
+                                    <option value="project"><i class="fas fa-tasks"></i> Project</option>
+                                    <option value="review"><i class="fas fa-sync-alt"></i> Review</option>
+                                    <option value="deadline"><i class="fas fa-clock"></i> Deadline</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-textarea" id="eventDescription" placeholder="Add details about this event..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-input" id="eventDate">
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-primary" id="saveEvent"><i class="fas fa-save"></i> Save Event</button>
+                                <button class="btn btn-secondary" id="clearForm"><i class="fas fa-eraser"></i> Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="sidebar-title">Today's Events</div>
+                        <div class="events-list" id="todayEvents">
+                            <!-- Today's events will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="sidebar-title">Learning Streak</div>
+                        <div class="streak-counter">
+                            <div class="streak-fire" id="streakFire"><i class="fas fa-fire"></i></div>
+                            <div class="streak-number" id="streakNumber">0</div>
+                            <div class="streak-label">Day Learning Streak</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notification-dropdown" id="notificationDropdown">
+        <div class="dropdown-header">
+            <div class="dropdown-title"><i class="fas fa-bell"></i> Smart Notifications</div>
+            <div class="dropdown-actions">
+                <button class="dropdown-action" onclick="markAllAsRead()">Mark All Read</button>
+                <button class="dropdown-action" onclick="location.href='{{ url_for('notification_settings') }}'">Settings</button>
+            </div>
+        </div>
+        <div class="dropdown-list" id="notificationDropdownList">
+            <div class="dropdown-item">
+                <div class="item-header">
+                    <div class="item-title">Welcome to Smart Notifications!</div>
+                    <div class="item-time">Just now</div>
+                </div>
+                <div class="item-message">
+                    You'll receive intelligent alerts about your learning progress, skill matches, and project updates.
+                </div>
+                <span class="item-type">System</span>
+            </div>
+        </div>
+        <div class="dropdown-footer">
+            <a href="{{ url_for('notifications') }}" class="view-all-link">View All Notifications</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <div class="welcome-content">
+                <h1 class="welcome-title">Welcome Back, {{ name }}! <i class="fas fa-hand-wave"></i></h1>
+                <p class="welcome-subtitle">
+                    AI-powered dashboard for learning, project tracking, collaboration, productivity, and insights.
+                </p>
+                <p class="interests-text">
+                    <strong><i class="fas fa-heart"></i> Your Interests:</strong>
+                    {% if interests %}
+                        {{ interests }}
+                    {% else %}
+                        <a href="/dashboard" style="color: #6366f1; font-weight: 600;">Add your interests</a>
+                    {% endif %}
+                </p>
+            </div>
+            <div class="notification-preview">
+                <div class="preview-header">
+                    <div class="preview-title"><i class="fas fa-bell"></i> Latest Notification</div>
+                    <div class="preview-badge">New</div>
+                </div>
+                <div class="preview-message" id="latestNotification">
+                    {% if unread_notifications > 0 %}
+                    You have {{ unread_notifications }} unread notification{% if unread_notifications > 1 %}s{% endif %}. Click the bell to view them!
+                    {% else %}
+                    All caught up! You'll get smart notifications about your learning journey.
+                    {% endif %}
+                </div>
+                <div class="preview-time" id="notificationTime">{{ "Just now" if unread_notifications > 0 else "No new notifications" }}</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" onclick="window.location.href='{{ url_for('course_view') }}'">
+                <div class="stat-icon"><i class="fas fa-book"></i></div>
+                <div class="stat-value">{{ courses_count }}</div>
+                <div class="stat-label">Courses Tracked</div>
+                <div class="stat-sublabel">Learning progress monitored</div>
+            </div>
+
+            <div class="stat-card" onclick="window.location.href='{{ url_for('course_view') }}'">
+                <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                <div class="stat-value">{{ skills_count }}</div>
+                <div class="stat-label">Skills Identified</div>
+                <div class="stat-sublabel">AI-extracted from courses</div>
+            </div>
+
+            <div class="stat-card" onclick="window.location.href='{{ url_for('project_view') }}'">
+                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="stat-value">{{ projects_count }}</div>
+                <div class="stat-label">Projects Tracked</div>
+                <div class="stat-sublabel">Real-world work monitored</div>
+            </div>
+
+            <div class="stat-card" onclick="window.location.href='{{ url_for('collaborative_workspace') }}'">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-value">{{ teams_count }}</div>
+                <div class="stat-label">Team Collaborations</div>
+                <div class="stat-sublabel">Active team memberships</div>
+            </div>
+        </div>
+
+        <div>
+            <div class="section-title">Learning Overview</div>
+            <div class="learning-grid">
+                <div class="learning-box">
+                    <div class="learning-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="learning-title">Recent Courses</div>
+                    <div class="learning-desc">
+                        {% if courses_count > 0 %}
+                            You have {{ courses_count }} course{% if courses_count > 1 %}s{% endif %} tracked. Keep up the great work!
+                        {% else %}
+                            No courses yet. <a href="{{ url_for('learning_tracker') }}" style="color: #6366f1; font-weight: 600;">Add your first course</a> to get started!
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="learning-box">
+                    <div class="learning-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="learning-title">Learning Progress</div>
+                    <div class="learning-desc">
+                        {% set progress_percentage = (courses_count * 8) if courses_count > 0 else 0 %}
+                        {% if progress_percentage > 100 %}
+                            {% set progress_percentage = 100 %}
+                        {% endif %}
+                        You're {{ progress_percentage }}% through your current learning goals this month
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-project-diagram"></i> Active Projects</div>
+                    <a href="{{ url_for('project_view') }}" class="see-all">See All</a>
+                </div>
+                <div id="projectsList">
+                    {% if projects_count == 0 %}
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fas fa-briefcase"></i></div>
+                            <div class="empty-state-text">No projects yet. Start tracking your work!</div>
+                            <a href="{{ url_for('project_tracker') }}" class="empty-state-button">Add Your First Project</a>
+                        </div>
+                    {% else %}
+                        <div class="project-item">
+                            <div>
+                                <div class="project-name">You have {{ projects_count }} active project{% if projects_count > 1 %}s{% endif %}</div>
+                                <div class="project-date">Click "See All" to view your projects</div>
+                            </div>
+                            <span class="project-status status-active">Active</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Enhanced Analytics Showcase -->
+            <div class="analytics-showcase">
+                <!-- Background Elements -->
+                <div class="data-particle"></div>
+                <div class="data-particle"></div>
+                <div class="data-particle"></div>
+                <div class="data-particle"></div>
+                <div class="data-particle"></div>
+                <div class="data-particle"></div>
+
+                <div class="connection-line"></div>
+                <div class="connection-line"></div>
+                <div class="connection-line"></div>
+
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+
+                <!-- Header -->
+                <div class="analytics-header">
+                    <div class="analytics-title"><i class="fas fa-chart-bar"></i> Your Learning Analytics</div>
+                    <div class="analytics-subtitle">AI-powered insights into your progress</div>
+                </div>
+
+                <!-- Animated Chart -->
+                <div class="chart-container">
+                    <div class="chart-bar">
+                        <div class="bar-label">{{ courses_count }}</div>
+                        <div class="bar-name">Courses</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">{{ skills_count }}</div>
+                        <div class="bar-name">Skills</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">{{ projects_count }}</div>
+                        <div class="bar-name">Projects</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">{{ teams_count }}</div>
+                        <div class="bar-name">Teams</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">{{ courses_count * 15 }}</div>
+                        <div class="bar-name">Hours</div>
+                    </div>
+                </div>
+
+                <!-- Metric Cards -->
+                <div class="metric-cards">
+                    <div class="metric-card">
+                        <div class="metric-value">{{ ((courses_count / (courses_count + projects_count + 1)) * 100) | int }}%</div>
+                        <div class="metric-label">Learning Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">{{ skills_count * 2 }}</div>
+                        <div class="metric-label">Skill Points</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">{{ (courses_count + projects_count + teams_count) }}</div>
+                        <div class="metric-label">Total Activity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="summary-card">
+                <div class="card-title"><i class="fas fa-chart-pie"></i> Progress Summary</div>
+                <div class="balance-label">Total Learning Hours</div>
+                <div class="balance-amount">{{ courses_count * 15 }}h</div>
+
+                <div style="margin-top: 24px;">
+                    <div class="card-header" style="margin-bottom: 12px;">
+                        <div class="card-title"><i class="fas fa-history"></i> Recent Activity</div>
+                        <a href="{{ url_for('course_view') }}" class="see-all">See All</a>
+                    </div>
+                    <div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fas fa-book"></i></div>
+                            <div class="activity-details">
+                                <div class="activity-title">Courses Tracked</div>
+                                <div class="activity-time">Total count</div>
+                            </div>
+                            <div class="activity-count">{{ courses_count }}</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fas fa-briefcase"></i></div>
+                            <div class="activity-details">
+                                <div class="activity-title">Projects Active</div>
+                                <div class="activity-time">Currently working</div>
+                            </div>
+                            <div class="activity-count">{{ projects_count }}</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="activity-details">
+                                <div class="activity-title">Skills Acquired</div>
+                                <div class="activity-time">AI identified</div>
+                            </div>
+                            <div class="activity-count">{{ skills_count }}</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fas fa-users"></i></div>
+                            <div class="activity-details">
+                                <div class="activity-title">Team Memberships</div>
+                                <div class="activity-time">Active collaborations</div>
+                            </div>
+                            <div class="activity-count">{{ teams_count }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-title"><i class="fas fa-bolt"></i> Quick Actions</div>
+                <div style="color: #718096; font-size: 12px; margin-bottom: 16px; line-height: 1.5;">
+                    Jump to your most used features
+                </div>
+                <div class="quick-actions-grid">
+                    <a href="{{ url_for('learning_tracker') }}" class="action-card">
+                        <div class="action-icon"><i class="fas fa-plus-circle"></i></div>
+                        <div class="action-name">Add Learning</div>
+                        <div class="action-desc">Track new course</div>
+                    </a>
+                    <a href="{{ url_for('project_tracker') }}" class="action-card">
+                        <div class="action-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="action-name">Add Project</div>
+                        <div class="action-desc">Start tracking work</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize animated background elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create floating particles
+            const particleContainer = document.getElementById('particleContainer');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particleContainer.appendChild(particle);
+            }
+
+            // Create dot network
+            const dotNetwork = document.getElementById('dotNetwork');
+            const dots = [];
+            const connections = [];
+
+            // Create dots
+            for (let i = 0; i < 20; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = Math.random() * 100 + '%';
+                dotNetwork.appendChild(dot);
+                dots.push(dot);
+            }
+
+            // Create connections between nearby dots
+            for (let i = 0; i < dots.length; i++) {
+                for (let j = i + 1; j < dots.length; j++) {
+                    const dot1 = dots[i];
+                    const dot2 = dots[j];
+
+                    const x1 = parseFloat(dot1.style.left);
+                    const y1 = parseFloat(dot1.style.top);
+                    const x2 = parseFloat(dot2.style.left);
+                    const y2 = parseFloat(dot2.style.top);
+
+                    const distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+
+                    if (distance < 20) {
+                        const connection = document.createElement('div');
+                        connection.className = 'connection';
+
+                        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                        const length = distance;
+
+                        connection.style.width = length + '%';
+                        connection.style.left = x1 + '%';
+                        connection.style.top = y1 + '%';
+                        connection.style.transform = `rotate(${angle}deg)`;
+                        connection.style.animationDelay = Math.random() * 5 + 's';
+
+                        dotNetwork.appendChild(connection);
+                        connections.push(connection);
+                    }
+                }
+            }
+        });
+
+        // User dropdown functionality
+        const userAvatar = document.getElementById('userAvatar');
+        const userDropdown = document.getElementById('userDropdown');
+
+        userAvatar.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userDropdown.classList.toggle('active');
+            notificationDropdown.classList.remove('active');
+        });
+
+        // Notification dropdown functionality
+        const notificationBell = document.getElementById('notificationBell');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+
+        notificationBell.addEventListener('click', function(e) {
+            e.stopPropagation();
+            notificationDropdown.classList.toggle('active');
+            userDropdown.classList.remove('active');
+            loadRecentNotifications();
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            notificationDropdown.classList.remove('active');
+            userDropdown.classList.remove('active');
+        });
+
+        // Prevent dropdowns from closing when clicking inside
+        notificationDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        userDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Learning Calendar Functionality
+        const calendarIcon = document.getElementById('calendarIcon');
+        const calendarModal = document.getElementById('calendarModal');
+        const calendarClose = document.getElementById('calendarClose');
+        const calendarGrid = document.getElementById('calendarGrid');
+        const currentMonth = document.getElementById('currentMonth');
+        const prevMonthBtn = document.getElementById('prevMonth');
+        const nextMonthBtn = document.getElementById('nextMonth');
+        const todayBtn = document.getElementById('todayBtn');
+        const eventTitle = document.getElementById('eventTitle');
+        const eventType = document.getElementById('eventType');
+        const eventDescription = document.getElementById('eventDescription');
+        const eventDate = document.getElementById('eventDate');
+        const saveEventBtn = document.getElementById('saveEvent');
+        const clearFormBtn = document.getElementById('clearForm');
+        const todayEvents = document.getElementById('todayEvents');
+        const streakNumber = document.getElementById('streakNumber');
+        const streakFire = document.getElementById('streakFire');
+
+        let currentDate = new Date();
+        let selectedDate = new Date();
+        let events = [];
+
+        // Open calendar modal
+        calendarIcon.addEventListener('click', function() {
+            calendarModal.classList.add('active');
+            loadCalendarEvents();
+            loadStreakData();
+            updateTodayEvents();
+        });
+
+        // Close calendar modal
+        calendarClose.addEventListener('click', function() {
+            calendarModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        calendarModal.addEventListener('click', function(e) {
+            if (e.target === calendarModal) {
+                calendarModal.classList.remove('active');
+            }
+        });
+
+        // Calendar navigation
+        prevMonthBtn.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonthBtn.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        todayBtn.addEventListener('click', function() {
+            currentDate = new Date();
+            selectedDate = new Date();
+            renderCalendar();
+            updateTodayEvents();
+        });
+
+        // Save event
+        saveEventBtn.addEventListener('click', function() {
+            const title = eventTitle.value.trim();
+            const type = eventType.value;
+            const description = eventDescription.value.trim();
+            const date = eventDate.value;
+
+            if (!title || !date) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const eventData = {
+                title: title,
+                type: type,
+                description: description,
+                date: date,
+                status: 'pending'
+            };
+
+            saveCalendarEvent(eventData);
+        });
+
+        // Clear form
+        clearFormBtn.addEventListener('click', function() {
+            eventTitle.value = '';
+            eventType.value = 'learning';
+            eventDescription.value = '';
+            eventDate.value = '';
+        });
+
+        // Render calendar
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            // Update month display
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            currentMonth.textContent = `${monthNames[month]} ${year}`;
+
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDay = firstDay.getDay();
+
+            // Clear calendar grid
+            calendarGrid.innerHTML = '';
+
+            // Add day headers
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayNames.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendarGrid.appendChild(emptyDay);
+            }
+
+            // Add days of the month
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+
+                const date = new Date(year, month, day);
+                date.setHours(0, 0, 0, 0);
+
+                // Check if today
+                if (date.getTime() === today.getTime()) {
+                    dayElement.classList.add('today');
+                }
+
+                // Check if selected
+                if (date.getTime() === selectedDate.getTime()) {
+                    dayElement.style.borderColor = '#6366f1';
+                    dayElement.style.backgroundColor = '#f0f2ff';
+                }
+
+                // Check for events
+                const dayEvents = events.filter(event => {
+                    const eventDate = new Date(event.date);
+                    eventDate.setHours(0, 0, 0, 0);
+                    return eventDate.getTime() === date.getTime();
+                });
+
+                if (dayEvents.length > 0) {
+                    const primaryEvent = dayEvents[0];
+                    dayElement.classList.add('has-event', primaryEvent.type);
+                }
+
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'calendar-day-number';
+                dayNumber.textContent = day;
+                dayElement.appendChild(dayNumber);
+
+                // Add click event
+                dayElement.addEventListener('click', function() {
+                    selectedDate = date;
+                    eventDate.value = formatDateForInput(date);
+                    renderCalendar();
+                    updateTodayEvents();
+                });
+
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        // Format date for input field
+        function formatDateForInput(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // Load calendar events from API
+        function loadCalendarEvents() {
+            fetch('/api/calendar/events')
+                .then(response => response.json())
+                .then(data => {
+                    events = data;
+                    renderCalendar();
+                })
+                .catch(error => {
+                    console.error('Error loading calendar events:', error);
+                });
+        }
+
+        // Save calendar event to API
+        function saveCalendarEvent(eventData) {
+            fetch('/api/calendar/events', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(eventData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Event saved successfully!');
+                    loadCalendarEvents();
+                    updateTodayEvents();
+                    loadStreakData();
+                    clearFormBtn.click();
+                } else {
+                    alert('Error saving event: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error saving calendar event:', error);
+                alert('Error saving event');
+            });
+        }
+
+        // Update today's events list
+        function updateTodayEvents() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const todayEventsList = events.filter(event => {
+                const eventDate = new Date(event.date);
+                eventDate.setHours(0, 0, 0, 0);
+                return eventDate.getTime() === today.getTime();
+            });
+
+            todayEvents.innerHTML = '';
+
+            if (todayEventsList.length === 0) {
+                todayEvents.innerHTML = '<div class="event-item">No events for today</div>';
+                return;
+            }
+
+            todayEventsList.forEach(event => {
+                const eventElement = document.createElement('div');
+                eventElement.className = `event-item ${event.type}`;
+
+                eventElement.innerHTML = `
+                    <div class="event-title">${event.title}</div>
+                    <div class="event-date">${formatEventDate(event.date)}</div>
+                    ${event.description ? `<div class="event-description">${event.description}</div>` : ''}
+                `;
+
+                todayEvents.appendChild(eventElement);
+            });
+        }
+
+        // Format event date for display
+        function formatEventDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // Load streak data
+        function loadStreakData() {
+            fetch('/api/calendar/streak')
+                .then(response => response.json())
+                .then(data => {
+                    streakNumber.textContent = data.streak;
+
+                    // Update fire emoji based on streak length
+                    if (data.streak >= 7) {
+                        streakFire.innerHTML = '<i class="fas fa-fire"></i><i class="fas fa-fire"></i><i class="fas fa-fire"></i>';
+                    } else if (data.streak >= 3) {
+                        streakFire.innerHTML = '<i class="fas fa-fire"></i><i class="fas fa-fire"></i>';
+                    } else {
+                        streakFire.innerHTML = '<i class="fas fa-fire"></i>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading streak data:', error);
+                });
+        }
+
+        // Initialize calendar
+        document.addEventListener('DOMContentLoaded', function() {
+            eventDate.value = formatDateForInput(new Date());
+            renderCalendar();
+        });
+
+        // Load recent notifications
+        function loadRecentNotifications() {
+            fetch('/api/recent_notifications')
+                .then(response => response.json())
+                .then(notifications => {
+                    const dropdownList = document.getElementById('notificationDropdownList');
+
+                    if (notifications.length === 0) {
+                        dropdownList.innerHTML = `
+                            <div class="dropdown-item">
+                                <div class="item-header">
+                                    <div class="item-title">No New Notifications</div>
+                                </div>
+                                <div class="item-message">
+                                    You're all caught up! New notifications will appear here.
+                                </div>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    dropdownList.innerHTML = notifications.map(notification => `
+                        <div class="dropdown-item ${notification.is_read ? '' : 'unread'}" onclick="markNotificationAsRead(${notification.id})">
+                            <div class="item-header">
+                                <div class="item-title">${notification.title}</div>
+                                <div class="item-time">${notification.time_ago}</div>
+                            </div>
+                            <div class="item-message">${notification.message}</div>
+                            <span class="item-type">${notification.type.replace('_', ' ')}</span>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => {
+                    console.error('Error loading notifications:', error);
+                });
+        }
+
+        // Mark notification as read
+        function markNotificationAsRead(notificationId) {
+            fetch(`/notifications/${notificationId}/read`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(response => {
+                if (response.ok) {
+                    const notificationItem = document.querySelector(`[onclick="markNotificationAsRead(${notificationId})"]`);
+                    if (notificationItem) {
+                        notificationItem.classList.remove('unread');
+                    }
+                    updateNotificationCount();
+                }
+            });
+        }
+
+        // Mark all as read
+        function markAllAsRead() {
+            fetch('/notifications/mark_all_read', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(response => {
+                if (response.ok) {
+                    document.querySelectorAll('.dropdown-item.unread').forEach(item => {
+                        item.classList.remove('unread');
+                    });
+                    updateNotificationCount();
+                }
+            });
+        }
+
+        // Update notification count
+        function updateNotificationCount() {
+            fetch('/api/unread_notification_count')
+                .then(response => response.json())
+                .then(data => {
+                    const notificationCount = document.querySelector('.notification-count');
+                    const latestNotification = document.getElementById('latestNotification');
+                    const notificationTime = document.getElementById('notificationTime');
+
+                    if (data.count > 0) {
+                        if (notificationCount) {
+                            notificationCount.textContent = data.count;
+                        } else {
+                            const badge = document.createElement('span');
+                            badge.className = 'notification-count';
+                            badge.textContent = data.count;
+                            notificationBell.appendChild(badge);
+                        }
+                        latestNotification.textContent = `You have ${data.count} unread notification${data.count > 1 ? 's' : ''}. Click the bell to view them!`;
+                        notificationTime.textContent = 'New notifications';
+                    } else {
+                        const badge = document.querySelector('.notification-count');
+                        if (badge) {
+                            badge.remove();
+                        }
+                        latestNotification.textContent = 'All caught up! You\'ll get smart notifications about your learning journey.';
+                        notificationTime.textContent = 'No new notifications';
+                    }
+                });
+        }
+
+        // Auto-dismiss flash messages
+        document.addEventListener('DOMContentLoaded', function() {
+            const messages = document.querySelectorAll('.flash-message');
+            messages.forEach(msg => {
+                setTimeout(() => {
+                    msg.style.opacity = '0';
+                    msg.style.transform = 'translateX(400px)';
+                    setTimeout(() => msg.remove(), 300);
+                }, 5000);
+            });
+
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.stat-card, .learning-box, .card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+
+            // Add click effects to stat cards
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+
+            updateNotificationCount();
+        });
+
+        // Real-time notification updates
+        setInterval(updateNotificationCount, 30000);
+    </script>
+</body>
+</html>

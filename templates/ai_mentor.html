@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mentor - AI Work Sync Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+            height: calc(100vh - 65px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 16px 16px 0 0;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 24px 0 24px;
+        }
+
+        .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-avatar-header {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .chat-title-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-title-main {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .chat-title-sub {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .clear-chat-btn {
+            padding: 10px 20px;
+            background: white;
+            color: var(--gray);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clear-chat-btn:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            background: white;
+            margin: 0 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .welcome-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .welcome-message h2 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-message p {
+            line-height: 1.7;
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .suggestion-card {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(139, 92, 246, 0.03) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .suggestion-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+        }
+
+        .suggestion-card-icon {
+            font-size: 1.75rem;
+            margin-bottom: 12px;
+        }
+
+        .suggestion-card-title {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .suggestion-card-desc {
+            font-size: 0.8rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .message-wrapper {
+            display: flex;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+            max-width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-wrapper.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot-avatar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .user-avatar {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .message-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: calc(100% - 48px);
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .message-author {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: 12px;
+            line-height: 1.6;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+        }
+
+        .user .message-bubble {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .bot .message-bubble {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            color: var(--dark);
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-bottom-left-radius: 4px;
+        }
+
+        .input-container {
+            padding: 20px 30px;
+            background: white;
+            border-radius: 0 0 16px 16px;
+            box-shadow: var(--card-shadow);
+            margin: 0 24px 24px 24px;
+        }
+
+        .input-wrapper {
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .message-input-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .message-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            resize: none;
+            min-height: 52px;
+            max-height: 120px;
+            background: rgba(99, 102, 241, 0.02);
+            color: var(--dark);
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .send-btn {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            height: 52px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: none;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .typing-indicator .avatar {
+            align-self: flex-start;
+        }
+
+        .typing-dots {
+            padding: 14px 18px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            border-bottom-left-radius: 4px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .flash-message {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            animation: slideIn 0.3s ease;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .flash-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+        .flash-danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; }
+        .flash-warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; }
+        .flash-info { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; }
+
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--light-gray);
+            border-radius: 3px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb:hover {
+            background: var(--gray);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+                padding: 6px 10px;
+            }
+
+            .container {
+                height: calc(100vh - 100px);
+            }
+
+            .chat-header {
+                padding: 16px 20px;
+                margin: 16px 16px 0 16px;
+            }
+
+            .chat-container {
+                padding: 16px 20px;
+                gap: 16px;
+                margin: 0 16px;
+            }
+
+            .input-container {
+                padding: 16px 20px;
+                margin: 0 16px 16px 16px;
+            }
+
+            .message-wrapper {
+                gap: 8px;
+            }
+
+            .avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            .message-bubble {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+
+            .input-wrapper {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .send-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .welcome-message {
+                padding: 40px 16px;
+            }
+
+            .welcome-message h2 {
+                font-size: 1.5rem;
+            }
+
+            .suggestion-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        <span>
+                            {% if category == 'success' %}<i class="fas fa-check-circle"></i>
+                            {% elif category == 'danger' %}<i class="fas fa-exclamation-circle"></i>
+                            {% elif category == 'warning' %}<i class="fas fa-exclamation-triangle"></i>
+                            {% elif category == 'info' %}<i class="fas fa-info-circle"></i>
+                            {% endif %}
+                        </span>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>🚀</span>
+            <span>AI Work Sync</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+<!--            <a href="{{ url_for('learning_tracker') }}"><i class="fas fa-book"></i> Add Learning</a>-->
+<!--            <a href="{{ url_for('course_view') }}"><i class="fas fa-graduation-cap"></i> My Courses</a>-->
+<!--            <a href="{{ url_for('project_tracker') }}"><i class="fas fa-plus"></i> Add Project</a>-->
+<!--            <a href="{{ url_for('project_view') }}"><i class="fas fa-briefcase"></i> My Projects</a>-->
+<!--            <a href="{{ url_for('ai_mentor') }}" class="active"><i class="fas fa-robot"></i> AI Mentor</a>-->
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="chat-header">
+            <div class="chat-title">
+                <div class="ai-avatar-header">🤖</div>
+                <div class="chat-title-text">
+                    <div class="chat-title-main">AI Learning Mentor</div>
+
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('clear_chat') }}" style="display: inline;">
+                <button type="submit" class="clear-chat-btn"
+                        onclick="return confirm('Are you sure you want to clear all chat history?')">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Clear Chat</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            {% if chat_messages|length == 0 %}
+                <div class="welcome-message">
+                    <div class="welcome-avatar">👋</div>
+                    <h2>Welcome, {{ user_name }}!</h2>
+                    <p>I'm your AI Learning & Work Mentor. Ask me anything about learning new skills, applying them to projects, career guidance, or staying motivated.</p>
+
+                    <div class="suggestion-grid">
+                        <div class="suggestion-card" onclick="fillMessage('Explain what SQL joins are and how to use them')">
+                            <div class="suggestion-card-icon">📊</div>
+                            <div class="suggestion-card-title">Explain SQL Joins</div>
+                            <div class="suggestion-card-desc">Learn about database relationships</div>
+                        </div>
+                        <div class="suggestion-card" onclick="fillMessage('How can I apply Python skills to my current project?')">
+                            <div class="suggestion-card-icon">🐍</div>
+                            <div class="suggestion-card-title">Apply Python Skills</div>
+                            <div class="suggestion-card-desc">Connect learning to real work</div>
+                        </div>
+                        <div class="suggestion-card" onclick="fillMessage('What should I learn next based on my current skills?')">
+                            <div class="suggestion-card-icon">🎯</div>
+                            <div class="suggestion-card-title">Learning Path</div>
+                            <div class="suggestion-card-desc">Get personalized recommendations</div>
+                        </div>
+                        <div class="suggestion-card" onclick="fillMessage('Give me motivation to stay consistent with learning')">
+                            <div class="suggestion-card-icon">💪</div>
+                            <div class="suggestion-card-title">Stay Motivated</div>
+                            <div class="suggestion-card-desc">Build consistent habits</div>
+                        </div>
+                        <div class="suggestion-card" onclick="fillMessage('Analyze my current skill gaps')">
+                            <div class="suggestion-card-icon">🔍</div>
+                            <div class="suggestion-card-title">Skill Gap Analysis</div>
+                            <div class="suggestion-card-desc">Identify areas to improve</div>
+                        </div>
+                        <div class="suggestion-card" onclick="fillMessage('Suggest learning resources for web development')">
+                            <div class="suggestion-card-icon">📚</div>
+                            <div class="suggestion-card-title">Learning Resources</div>
+                            <div class="suggestion-card-desc">Curated materials for you</div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                {% for msg in chat_messages %}
+                    <div class="message-wrapper user">
+                        <div class="avatar user-avatar">{{ user_name[0]|upper }}</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">You</span>
+                                <span class="message-time">{{ msg.timestamp }}</span>
+                            </div>
+                            <div class="message-bubble">{{ msg.user_message }}</div>
+                        </div>
+                    </div>
+                    <div class="message-wrapper bot">
+                        <div class="avatar bot-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">AI Mentor</span>
+                                <span class="message-time">{{ msg.timestamp }}</span>
+                            </div>
+                            <div class="message-bubble">{{ msg.bot_response }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="avatar bot-avatar">🤖</div>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <form method="POST" action="{{ url_for('ai_mentor') }}" id="chatForm">
+                <div class="input-wrapper">
+                    <div class="message-input-container">
+                        <textarea
+                            name="message"
+                            id="messageInput"
+                            class="message-input"
+                            placeholder="Ask me anything about learning, skills, projects, or career advice..."
+                            required
+                            rows="1"
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <span id="btnText">Send</span>
+                        <span id="btnIcon"><i class="fas fa-paper-plane"></i></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chatContainer');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatForm = document.getElementById('chatForm');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        function scrollToBottom() {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        scrollToBottom();
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        function fillMessage(text) {
+            messageInput.value = text;
+            messageInput.focus();
+            messageInput.dispatchEvent(new Event('input'));
+        }
+
+        setTimeout(() => {
+            const messages = document.querySelectorAll('.flash-message');
+            messages.forEach(msg => {
+                msg.style.opacity = '0';
+                msg.style.transform = 'translateX(400px)';
+                setTimeout(() => msg.remove(), 300);
+            });
+        }, 5000);
+
+        messageInput.focus();
+
+        chatForm.addEventListener('submit', function(e) {
+            const input = messageInput.value.trim();
+            if (input === '') {
+                e.preventDefault();
+                return;
+            }
+
+            sendBtn.disabled = true;
+            document.getElementById('btnText').textContent = 'Sending';
+            document.getElementById('btnIcon').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            typingIndicator.classList.add('active');
+            scrollToBottom();
+        });
+
+        messageInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                chatForm.submit();
+            }
+        });
+
+        const observer = new MutationObserver(() => {
+            scrollToBottom();
+        });
+
+        observer.observe(chatContainer, {
+            childList: true,
+            subtree: true
+        });
+    </script>
+</body>
+</html>

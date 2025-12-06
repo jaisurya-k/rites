@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings - AI Work Sync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f9fc;
+            color: #2d3748;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+            background: #f0f2ff;
+        }
+
+        .nav-links a.active {
+            color: #6366f1;
+            background: #f0f2ff;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            color: #1a202c;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            color: #1a202c;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .setting-group {
+            margin-bottom: 24px;
+        }
+
+        .setting-label {
+            display: block;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .setting-description {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .toggle-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .toggle-item label {
+            font-size: 14px;
+            color: #4a5568;
+            cursor: pointer;
+        }
+
+        select {
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .email-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            max-width: 600px;
+        }
+
+        .email-icon {
+            font-size: 20px;
+        }
+
+        .email-info {
+            flex: 1;
+        }
+
+        .email-address {
+            font-weight: 600;
+            color: #0369a1;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .email-note {
+            font-size: 12px;
+            color: #0c4a6e;
+        }
+
+        .verified-badge {
+            background: #10b981;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .edit-email-btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .edit-email-btn:hover {
+            background: #5b5cdd;
+            transform: translateY(-1px);
+        }
+
+        .schedule-setting {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .time-input {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #5b5cdd;
+        }
+
+        .notification-preview {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .preview-title {
+            font-weight: 600;
+            color: #0369a1;
+            margin-bottom: 8px;
+        }
+
+        .preview-message {
+            color: #0c4a6e;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .flash-message {
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 13px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .flash-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .flash-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .flash-info {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .info-box {
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: start;
+            margin-top: 12px;
+        }
+
+        .info-box-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .info-box-text {
+            font-size: 13px;
+            color: #78350f;
+            line-height: 1.5;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #718096;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #f7fafc;
+            color: #2d3748;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #5b5cdd;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: #f7fafc;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #edf2f7;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c00;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <nav class="navbar">
+        <div class="logo">🚀 AI Work Sync</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('notifications') }}">Notifications</a>
+            <a href="{{ url_for('notification_settings') }}" class="active">Settings</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="page-title">Notification Settings</h1>
+            <p class="page-subtitle">Customize how and when you receive notifications</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('notification_settings') }}">
+            <div class="settings-card">
+                <h2 class="card-title">📧 Email Notifications</h2>
+
+                <div class="setting-group">
+                    <label class="setting-label">Registered Email Address</label>
+                    <p class="setting-description">Notifications will be sent to your registered email</p>
+
+                    <div class="email-display">
+                        <span class="email-icon">📧</span>
+                        <div class="email-info">
+                            <div class="email-address" id="current-email">{{ user_email }}</div>
+                            <div class="email-note">This is your account email address</div>
+                        </div>
+                        <span class="verified-badge">
+                            <span>✓</span>
+                            <span>Verified</span>
+                        </span>
+                        <button type="button" class="edit-email-btn" onclick="openEmailModal()">
+                            <span>✏️</span>
+                            <span>Edit</span>
+                        </button>
+                    </div>
+
+                    <input type="hidden" name="user_email" value="{{ user_email }}">
+
+                    <div class="info-box">
+                        <span class="info-box-icon">ℹ️</span>
+                        <div class="info-box-text">
+                            You can change your email address anytime. For security, we'll ask for your password to confirm the change.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Enable Email Notifications</label>
+                    <p class="setting-description">Receive notifications via email</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="email_enabled" value="true" id="email_enabled"
+                               {% if settings.email_enabled %}checked{% endif %}>
+                        <label for="email_enabled">Send email notifications</label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Email Frequency</label>
+                    <p class="setting-description">How often to receive email summaries</p>
+                    <select name="email_frequency">
+                        <option value="real-time" {% if settings.email_frequency == 'real-time' %}selected{% endif %}>
+                            Real-time (immediate)
+                        </option>
+                        <option value="daily" {% if settings.email_frequency == 'daily' %}selected{% endif %}>
+                            Daily Digest
+                        </option>
+                        <option value="weekly" {% if settings.email_frequency == 'weekly' %}selected{% endif %}>
+                            Weekly Summary
+                        </option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Scheduled Notifications</label>
+                    <p class="setting-description">Set specific times for daily/weekly notifications</p>
+                    <div class="schedule-setting">
+                        <label>Daily at:</label>
+                        <input type="time" name="daily_time" value="{{ settings.daily_time or '09:00' }}" class="time-input">
+                        <label>Weekly on:</label>
+                        <select name="weekly_day" class="time-input">
+                            <option value="monday" {% if settings.weekly_day == 'monday' %}selected{% endif %}>Monday</option>
+                            <option value="tuesday" {% if settings.weekly_day == 'tuesday' %}selected{% endif %}>Tuesday</option>
+                            <option value="wednesday" {% if settings.weekly_day == 'wednesday' %}selected{% endif %}>Wednesday</option>
+                            <option value="thursday" {% if settings.weekly_day == 'thursday' %}selected{% endif %}>Thursday</option>
+                            <option value="friday" {% if settings.weekly_day == 'friday' %}selected{% endif %}>Friday</option>
+                            <option value="saturday" {% if settings.weekly_day == 'saturday' %}selected{% endif %}>Saturday</option>
+                            <option value="sunday" {% if settings.weekly_day == 'sunday' %}selected{% endif %}>Sunday</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2 class="card-title">🔔 Notification Types</h2>
+
+                <div class="setting-group">
+                    <label class="setting-label">Learning & Courses</label>
+                    <p class="setting-description">Notifications about your learning progress, course completions, and new learning opportunities</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="learning_alerts" value="true" id="learning_alerts"
+                               {% if settings.learning_alerts %}checked{% endif %}>
+                        <label for="learning_alerts">Enable learning alerts</label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Project Updates</label>
+                    <p class="setting-description">Notifications about project progress, deadlines, and skill matches</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="project_alerts" value="true" id="project_alerts"
+                               {% if settings.project_alerts %}checked{% endif %}>
+                        <label for="project_alerts">Enable project alerts</label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Skill Insights</label>
+                    <p class="setting-description">Notifications about skill gaps, matches, and improvement opportunities</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="skill_alerts" value="true" id="skill_alerts"
+                               {% if settings.skill_alerts %}checked{% endif %}>
+                        <label for="skill_alerts">Enable skill alerts</label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Team Collaboration</label>
+                    <p class="setting-description">Notifications about team activities, messages, and project updates</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="team_alerts" value="true" id="team_alerts"
+                               {% if settings.team_alerts %}checked{% endif %}>
+                        <label for="team_alerts">Enable team alerts</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2 class="card-title">🎯 Smart Features</h2>
+
+                <div class="setting-group">
+                    <label class="setting-label">AI-Powered Recommendations</label>
+                    <p class="setting-description">Receive intelligent suggestions based on your learning patterns and project requirements</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="ai_recommendations" value="true" id="ai_recommendations"
+                               {% if settings.ai_recommendations %}checked{% endif %}>
+                        <label for="ai_recommendations">Enable AI recommendations</label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Priority Filtering</label>
+                    <p class="setting-description">Only show high-priority notifications during busy hours (9 AM - 6 PM)</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="priority_filtering" value="true" id="priority_filtering"
+                               {% if settings.priority_filtering %}checked{% endif %}>
+                        <label for="priority_filtering">Enable priority filtering</label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Notification Summary</label>
+                    <p class="setting-description">Group similar notifications together to reduce clutter</p>
+                    <div class="toggle-item">
+                        <input type="checkbox" name="group_notifications" value="true" id="group_notifications"
+                               {% if settings.group_notifications %}checked{% endif %}>
+                        <label for="group_notifications">Group similar notifications</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="save-btn">💾 Save Settings</button>
+        </form>
+
+        <div class="settings-card">
+            <h2 class="card-title">👀 Preview</h2>
+            <p class="setting-description">See how your notifications will look</p>
+
+            <div class="notification-preview">
+                <div class="preview-title">🎓 Course Completed: Python Basics</div>
+                <div class="preview-message">
+                    Congratulations! You've completed "Python Basics". These skills match your project "Web Application".
+                    Consider applying your new Python knowledge to enhance your project.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Edit Modal -->
+    <div id="emailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">✉️ Update Email Address</h2>
+                <button type="button" class="modal-close" onclick="closeEmailModal()">×</button>
+            </div>
+
+            <div id="modalError" class="error-message"></div>
+
+            <form id="emailUpdateForm" onsubmit="updateEmail(event)">
+                <div class="form-group">
+                    <label class="form-label" for="new_email">New Email Address</label>
+                    <input type="email" id="new_email" name="new_email" class="form-input"
+                           placeholder="newemail@example.com" required>
+                    <div class="form-help">Enter your new email address</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Confirm Password</label>
+                    <input type="password" id="password" name="password" class="form-input"
+                           placeholder="Enter your password" required>
+                    <div class="form-help">For security, please confirm your password</div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEmailModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" id="updateBtn">
+                        <span id="updateBtnText">Update Email</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auto-dismiss flash messages
+        document.addEventListener('DOMContentLoaded', function() {
+            const messages = document.querySelectorAll('.flash-message');
+            messages.forEach(msg => {
+                setTimeout(() => {
+                    msg.style.opacity = '0';
+                    msg.style.transform = 'translateX(400px)';
+                    setTimeout(() => msg.remove(), 300);
+                }, 5000);
+            });
+        });
+
+        function openEmailModal() {
+            document.getElementById('emailModal').classList.add('active');
+            document.getElementById('new_email').focus();
+        }
+
+        function closeEmailModal() {
+            document.getElementById('emailModal').classList.remove('active');
+            document.getElementById('emailUpdateForm').reset();
+            document.getElementById('modalError').classList.remove('active');
+            document.getElementById('updateBtn').disabled = false;
+            document.getElementById('updateBtnText').textContent = 'Update Email';
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('modalError');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('active');
+        }
+
+        function hideError() {
+            document.getElementById('modalError').classList.remove('active');
+        }
+
+        async function updateEmail(event) {
+            event.preventDefault();
+            hideError();
+
+            const updateBtn = document.getElementById('updateBtn');
+            const updateBtnText = document.getElementById('updateBtnText');
+            const newEmail = document.getElementById('new_email').value;
+            const password = document.getElementById('password').value;
+
+            // Disable button and show loading
+            updateBtn.disabled = true;
+            updateBtnText.innerHTML = '<span class="loading-spinner"></span>Updating...';
+
+            try {
+                const response = await fetch('/update_email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `new_email=${encodeURIComponent(newEmail)}&password=${encodeURIComponent(password)}`
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Update the displayed email
+                    document.getElementById('current-email').textContent = data.new_email;
+
+                    // Close modal
+                    closeEmailModal();
+
+                    // Show success message
+                    const flashDiv = document.createElement('div');
+                    flashDiv.className = 'flash-messages';
+                    flashDiv.innerHTML = `
+                        <div class="flash-message flash-success">
+                            ✅ Email updated successfully!
+                        </div>
+                    `;
+                    document.body.appendChild(flashDiv);
+
+                    // Auto-dismiss
+                    setTimeout(() => {
+                        flashDiv.querySelector('.flash-message').style.opacity = '0';
+                        setTimeout(() => flashDiv.remove(), 300);
+                    }, 5000);
+                } else {
+                    showError(data.message || 'Failed to update email');
+                    updateBtn.disabled = false;
+                    updateBtnText.textContent = 'Update Email';
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+                updateBtn.disabled = false;
+                updateBtnText.textContent = 'Update Email';
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('emailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEmailModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('emailModal').classList.contains('active')) {
+                closeEmailModal();
+            }
+        });
+    </script>
+</body>
+</html>

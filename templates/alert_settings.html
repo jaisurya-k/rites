@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings - AI Work Sync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --gray-lighter: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.3s;
+            padding: 8px 14px;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            font-weight: 600;
+        }
+
+        .notification-bell {
+            position: relative;
+        }
+
+        .bell-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 16px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 24px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--gray-light);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-description {
+            color: var(--gray);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .settings-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 24px;
+        }
+
+        .settings-main {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .settings-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--gray-light);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-description {
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .settings-group {
+            margin-bottom: 28px;
+        }
+
+        .settings-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .group-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-lighter);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .setting-description {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Select Dropdown */
+        .select-wrapper {
+            position: relative;
+            width: 180px;
+        }
+
+        .select-wrapper select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            background: white;
+            font-size: 13px;
+            color: var(--dark);
+            cursor: pointer;
+            appearance: none;
+            transition: all 0.3s;
+        }
+
+        .select-wrapper select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .select-wrapper::after {
+            content: "▼";
+            font-size: 10px;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--gray);
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            margin: 0;
+        }
+
+        .radio-label {
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        /* Test Notifications */
+        .test-notifications {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .test-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .test-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .test-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--gray-light);
+            background: white;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-btn.learning {
+            border-color: #fde68a;
+            background: #fef3c7;
+        }
+
+        .test-btn.project {
+            border-color: #bfdbfe;
+            background: #dbeafe;
+        }
+
+        .test-btn.team {
+            border-color: #fbcfe8;
+            background: #fce7f3;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--gray);
+            border: 1px solid var(--gray-light);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--gray-light);
+        }
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-lighter);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .summary-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .summary-value.enabled {
+            color: var(--success);
+        }
+
+        .summary-value.disabled {
+            color: var(--gray);
+        }
+
+        /* Flash Messages */
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .flash-message {
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .flash-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .flash-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .flash-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .flash-info {
+            background: var(--primary);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .user-menu {
+                margin-left: 0;
+            }
+            .container {
+                padding: 16px;
+            }
+            .page-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {% if category == 'success' %} ✅
+                        {% elif category == 'danger' %} ❌
+                        {% elif category == 'warning' %} ⚠️
+                        {% else %} ℹ️ {% endif %}
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>🚀</span> AI Work Sync
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('learning_tracker') }}">📚 Learning</a>
+            <a href="{{ url_for('project_tracker') }}">💼 Projects</a>
+            <a href="{{ url_for('collaborative_workspace') }}">👥 Teams</a>
+            <a href="{{ url_for('ai_mentor') }}">🤖 AI Mentor</a>
+            <a href="{{ url_for('notifications') }}" class="notification-bell">
+                🔔 Notifications
+                {% if unread_count and unread_count > 0 %}
+                    <span class="bell-badge">{{ unread_count }}</span>
+                {% endif %}
+            </a>
+        </div>
+        <div class="user-menu">
+            <div class="user-avatar">{{ user_name[0] if user_name else 'U' }}</div>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">
+                    <span>⚙️</span> Notification Settings
+                </h1>
+                <p class="page-description">
+                    Customize how and when you receive notifications from AI Work Sync
+                </p>
+            </div>
+        </div>
+
+        <div class="settings-container">
+            <div class="settings-main">
+                <form method="POST" action="{{ url_for('notification_settings') }}">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">
+                                    <span>📧</span> Email Notifications
+                                </div>
+                                <p class="card-description">
+                                    Control how you receive email notifications
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Enable Email Notifications</div>
+                                    <div class="setting-description">
+                                        Receive important updates via email
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="email_enabled" {% if settings.email_enabled %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Email Frequency</div>
+                                    <div class="setting-description">
+                                        How often you receive email notifications
+                                    </div>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select name="email_frequency">
+                                        <option value="real-time" {% if settings.email_frequency == 'real-time' %}selected{% endif %}>Real-time</option>
+                                        <option value="daily" {% if settings.email_frequency == 'daily' %}selected{% endif %}>Daily Digest</option>
+                                        <option value="weekly" {% if settings.email_frequency == 'weekly' %}selected{% endif %}>Weekly Summary</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">
+                                    <span>🔔</span> Notification Types
+                                </div>
+                                <p class="card-description">
+                                    Choose which types of notifications you want to receive
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3 class="group-title">
+                                <span>📚</span> Learning & Skills
+                            </h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Course Progress</div>
+                                    <div class="setting-description">
+                                        Notifications about your learning progress and course completions
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="learning_alerts" {% if settings.learning_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Skill Matches</div>
+                                    <div class="setting-description">
+                                        Alerts when your skills match project requirements
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="skill_alerts" {% if settings.skill_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Learning Recommendations</div>
+                                    <div class="setting-description">
+                                        AI-powered course and resource suggestions
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="recommendation_alerts" {% if settings.recommendation_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3 class="group-title">
+                                <span>💼</span> Projects & Work
+                            </h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Project Updates</div>
+                                    <div class="setting-description">
+                                        Notifications about project progress and changes
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="project_alerts" {% if settings.project_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Deadline Reminders</div>
+                                    <div class="setting-description">
+                                        Alerts for upcoming project deadlines
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="deadline_alerts" {% if settings.deadline_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Task Assignments</div>
+                                    <div class="setting-description">
+                                        Notifications when you're assigned new tasks
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="task_alerts" {% if settings.task_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3 class="group-title">
+                                <span>👥</span> Team & Collaboration
+                            </h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Team Activities</div>
+                                    <div class="setting-description">
+                                        Updates from your teams and collaborators
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="team_alerts" {% if settings.team_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Mentions & Messages</div>
+                                    <div class="setting-description">
+                                        Notifications when you're mentioned in team chats
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="mention_alerts" {% if settings.mention_alerts %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">
+                                    <span>🔕</span> Quiet Hours
+                                </div>
+                                <p class="card-description">
+                                    Set times when you don't want to receive notifications
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Enable Quiet Hours</div>
+                                    <div class="setting-description">
+                                        Pause notifications during specific times
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="quiet_hours_enabled" {% if settings.quiet_hours_enabled %}checked{% endif %}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-name">Quiet Hours Schedule</div>
+                                    <div class="setting-description">
+                                        Set the time range for quiet hours
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 12px; align-items: center;">
+                                    <div class="select-wrapper">
+                                        <select name="quiet_hours_start">
+                                            {% for hour in range(0, 24) %}
+                                                <option value="{{ hour }}" {% if settings.quiet_hours_start == hour %}selected{% endif %}>
+                                                    {{ "{:02d}:00".format(hour) }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <span>to</span>
+                                    <div class="select-wrapper">
+                                        <select name="quiet_hours_end">
+                                            {% for hour in range(0, 24) %}
+                                                <option value="{{ hour }}" {% if settings.quiet_hours_end == hour %}selected{% endif %}>
+                                                    {{ "{:02d}:00".format(hour) }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <span>💾</span> Save Settings
+                        </button>
+                        <a href="{{ url_for('notifications') }}" class="btn btn-secondary">
+                            <span>←</span> Back to Notifications
+                        </a>
+                        <button type="button" class="btn btn-secondary" onclick="resetToDefaults()">
+                            <span>🔄</span> Reset to Defaults
+                        </button>
+                    </div>
+                </form>
+
+                <div class="test-notifications">
+                    <div class="test-title">
+                        <span>🧪</span> Test Notification Settings
+                    </div>
+                    <p style="font-size: 13px; color: var(--gray); margin-bottom: 16px;">
+                        Send test notifications to verify your settings are working correctly
+                    </p>
+                    <div class="test-buttons">
+                        <button type="button" class="test-btn learning" onclick="sendTestNotification('learning')">
+                            <span>📚</span> Test Learning Notification
+                        </button>
+                        <button type="button" class="test-btn project" onclick="sendTestNotification('project')">
+                            <span>💼</span> Test Project Notification
+                        </button>
+                        <button type="button" class="test-btn team" onclick="sendTestNotification('team')">
+                            <span>👥</span> Test Team Notification
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-sidebar">
+                <div class="summary-card">
+                    <div class="summary-title">
+                        <span>📊</span> Settings Summary
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Email Notifications</span>
+                        <span class="summary-value {% if settings.email_enabled %}enabled{% else %}disabled{% endif %}">
+                            {% if settings.email_enabled %}Enabled{% else %}Disabled{% endif %}
+                        </span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Learning Alerts</span>
+                        <span class="summary-value {% if settings.learning_alerts %}enabled{% else %}disabled{% endif %}">
+                            {% if settings.learning_alerts %}Enabled{% else %}Disabled{% endif %}
+                        </span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Project Alerts</span>
+                        <span class="summary-value {% if settings.project_alerts %}enabled{% else %}disabled{% endif %}">
+                            {% if settings.project_alerts %}Enabled{% else %}Disabled{% endif %}
+                        </span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Team Alerts</span>
+                        <span class="summary-value {% if settings.team_alerts %}enabled{% else %}disabled{% endif %}">
+                            {% if settings.team_alerts %}Enabled{% else %}Disabled{% endif %}
+                        </span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Quiet Hours</span>
+                        <span class="summary-value {% if settings.quiet_hours_enabled %}enabled{% else %}disabled{% endif %}">
+                            {% if settings.quiet_hours_enabled %}Enabled{% else %}Disabled{% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">
+                                <span>ℹ️</span> Notification Tips
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; color: var(--gray); line-height: 1.6;">
+                        <p style="margin-bottom: 12px;">
+                            • Enable <strong>real-time</strong> email notifications for time-sensitive alerts
+                        </p>
+                        <p style="margin-bottom: 12px;">
+                            • Use <strong>quiet hours</strong> to avoid distractions during focus time
+                        </p>
+                        <p style="margin-bottom: 12px;">
+                            • Keep <strong>skill match alerts</strong> enabled to discover relevant projects
+                        </p>
+                        <p>
+                            • Test notifications after changing settings to ensure they work as expected
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-dismiss flash messages after 5 seconds
+            const messages = document.querySelectorAll('.flash-message');
+            messages.forEach(msg => {
+                setTimeout(() => {
+                    msg.style.opacity = '0';
+                    msg.style.transform = 'translateX(400px)';
+                    setTimeout(() => msg.remove(), 300);
+                }, 5000);
+            });
+
+            // Update summary when settings change
+            const toggleSwitches = document.querySelectorAll('.toggle-switch input');
+            toggleSwitches.forEach(switchEl => {
+                switchEl.addEventListener('change', updateSummary);
+            });
+
+            // Initialize summary
+            updateSummary();
+        });
+
+        function updateSummary() {
+            // This function would update the summary card based on current form values
+            // In a real implementation, this would update the summary in real-time
+        }
+
+        function resetToDefaults() {
+            if (confirm('Are you sure you want to reset all notification settings to their defaults?')) {
+                // In a real implementation, this would reset the form to default values
+                // For now, we'll just show a confirmation
+                alert('Settings have been reset to defaults. Click "Save Settings" to apply.');
+            }
+        }
+
+        function sendTestNotification(type) {
+            // Show a temporary success message
+            const flashMessages = document.querySelector('.flash-messages') || document.createElement('div');
+            flashMessages.className = 'flash-messages';
+
+            const message = document.createElement('div');
+            message.className = 'flash-message flash-success';
+            message.innerHTML = '✅ Test notification sent successfully!';
+
+            flashMessages.appendChild(message);
+            document.body.appendChild(flashMessages);
+
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                message.style.opacity = '0';
+                message.style.transform = 'translateX(400px)';
+                setTimeout(() => message.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

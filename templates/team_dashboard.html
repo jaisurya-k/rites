@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ team.name }} - Team Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .header-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .header-card:hover {
+            box-shadow: var(--hover-shadow);
+        }
+
+        .team-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .team-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .team-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .team-description {
+            color: var(--dark);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .team-goals {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .goals-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--hover-shadow);
+            transform: translateY(-4px);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .member-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .member-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: rgba(99, 102, 241, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .member-item:hover {
+            background: rgba(99, 102, 241, 0.08);
+            transform: translateX(5px);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .member-role {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            padding: 4px 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .skill-analytics {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            background: rgba(99, 102, 241, 0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(99, 102, 241, 0.08);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .skill-name {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .skill-members {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .skill-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-item {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .project-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, #059669 100%);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .project-actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .gap-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .gap-tag {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 2px solid #fbbf24;
+            font-size: 0.85rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card-title {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .info-card p {
+            color: var(--dark);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--gray);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .header-card {
+                padding: 20px;
+            }
+
+            .team-title {
+                font-size: 1.6rem;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>🚀</span>
+            <span>AI Work Sync</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('collaborative_workspace') }}"><i class="fas fa-users"></i> Teams</a>
+            <a href="{{ url_for('ai_mentor') }}"><i class="fas fa-robot"></i> AI Mentor</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header-card">
+            <h1 class="team-title">👥 {{ team.name }}</h1>
+            <div class="team-meta">
+                <span><i class="fas fa-user"></i> Created by: {{ team.creator }}</span>
+                <span><i class="fas fa-calendar"></i> {{ team.created_at }}</span>
+                <span><i class="fas fa-users"></i> {{ members|length }} Members</span>
+                <span class="role-badge">{{ team.user_role }}</span>
+            </div>
+            {% if team.description %}
+            <p class="team-description">{{ team.description }}</p>
+            {% endif %}
+            {% if team.goals %}
+            <div class="team-goals">
+                <div class="goals-title">
+                    <i class="fas fa-bullseye"></i>
+                    Team Goals
+                </div>
+                <div>{{ team.goals }}</div>
+            </div>
+            {% endif %}
+            <div class="action-buttons">
+                <a href="{{ url_for('add_team_project', team_id=team.id) }}" class="btn btn-success">
+                    <i class="fas fa-plus"></i>
+                    Add Project
+                </a>
+                <a href="{{ url_for('team_chat', team_id=team.id) }}" class="btn btn-primary">
+                    <i class="fas fa-comments"></i>
+                    Team Chat
+                </a>
+                {% if team.user_role != 'Admin' %}
+                <a href="{{ url_for('leave_team', team_id=team.id) }}" class="btn btn-danger"
+                   onclick="return confirm('Are you sure you want to leave this team?')">
+                    <i class="fas fa-door-open"></i>
+                    Leave Team
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-value">{{ members|length }}</div>
+                    <div class="stat-label">Team Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ projects|length }}</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ team_skills|length if team_skills else 0 }}</div>
+                    <div class="stat-label">Total Skills</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Team Members Card -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-users"></i>
+                    Team Members ({{ members|length }})
+                </h2>
+                {% if members %}
+                <div class="member-list">
+                    {% for member in members %}
+                    <div class="member-item">
+                        <div class="member-info">
+                            <div class="member-name">{{ member.name }}</div>
+                            <div class="member-role">{{ member.user_role }} • {{ member.team_role }}</div>
+                            {% if member.skills %}
+                            <div class="member-skills">
+                                {% for skill in member.skills[:5] %}
+                                <span class="skill-tag">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon"><i class="fas fa-user-friends"></i></div>
+                    <p>No members yet</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Team Skills Analytics Card -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Team Skills Analytics
+                </h2>
+                {% if team_skills %}
+                <div class="skill-analytics">
+                    {% for skill in team_skills %}
+                    <div class="skill-item">
+                        <div>
+                            <div class="skill-name">{{ skill.skill }}</div>
+                            <div class="skill-members">{{ skill.members|join(', ') }}</div>
+                        </div>
+                        <div class="skill-count">
+                            <span>{{ skill.count }}</span>
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <p>No skills tracked yet</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Team Projects Card -->
+        <div class="card">
+            <h2 class="card-title">
+                <i class="fas fa-project-diagram"></i>
+                Team Projects ({{ projects|length }})
+            </h2>
+            {% if projects %}
+            <div class="project-list">
+                {% for project in projects %}
+                <div class="project-item">
+                    <div class="project-title">{{ project.title }}</div>
+                    <div class="project-meta">
+                        <span><i class="fas fa-chart-line"></i> {{ project.status }}</span>
+                        <span><i class="fas fa-tasks"></i> {{ project.task_count }} tasks</span>
+                        <span><i class="fas fa-check-circle"></i> {{ project.completed_tasks }} completed</span>
+                        <span><i class="fas fa-calendar"></i> {{ project.created_at }}</span>
+                    </div>
+                    <p style="color: var(--gray); margin: 12px 0; line-height: 1.6;">{{ project.description[:150] }}{% if project.description|length > 150 %}...{% endif %}</p>
+                    {% if project.required_skills %}
+                    <div class="member-skills">
+                        {% for skill in project.required_skills[:6] %}
+                        <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ project.progress }}%"></div>
+                    </div>
+                    <div style="text-align: right; margin-top: 8px; font-size: 0.85rem; color: var(--gray); font-weight: 600;">
+                        Progress: {{ project.progress }}%
+                    </div>
+                    <div class="project-actions">
+                        <a href="{{ url_for('project_board', team_id=team.id, project_id=project.id) }}"
+                           class="btn btn-primary btn-small">
+                            <i class="fas fa-clipboard-list"></i>
+                            Open Board
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-briefcase"></i></div>
+                <p>No projects yet</p>
+                <a href="{{ url_for('add_team_project', team_id=team.id) }}" class="btn btn-success" style="margin-top: 20px;">
+                    <i class="fas fa-plus"></i>
+                    Create First Project
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Skill Gaps Card -->
+        {% if skill_gaps %}
+        <div class="card">
+            <h2 class="card-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                Skill Gaps to Address
+            </h2>
+            <p style="color: var(--gray); margin-bottom: 16px; line-height: 1.6;">
+                These skills are needed for current projects but missing in the team:
+            </p>
+            <div class="gap-list">
+                {% for gap in skill_gaps %}
+                <span class="gap-tag">{{ gap }}</span>
+                {% endfor %}
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Suggestion
+                </div>
+                <p>Team members can learn these skills or invite new members with these skills to strengthen the team's capabilities.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

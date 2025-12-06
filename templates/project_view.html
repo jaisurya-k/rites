@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects - AI Work Sync Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.12);
+            font-weight: 600;
+        }
+
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .flash-message {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(400px); opacity: 0; }
+        }
+
+        .flash-success { background: #10b981; color: white; }
+        .flash-danger { background: #ef4444; color: white; }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-content p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .add-project-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .add-project-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .project-title-section {
+            flex: 1;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .meta-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .type-badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+        }
+
+        .status-badge {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+
+        .status-badge.completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .complexity-badge {
+            background: rgba(139, 92, 246, 0.1);
+            color: #7c3aed;
+        }
+
+        .date-badge {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--gray);
+        }
+
+        .match-indicator {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .match-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .match-circle.high {
+            color: #10b981;
+            border: 4px solid #10b981;
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+        .match-circle.medium {
+            color: #f59e0b;
+            border: 4px solid #f59e0b;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        .match-circle.low {
+            color: #ef4444;
+            border: 4px solid #ef4444;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        }
+
+        .match-info {
+            flex: 1;
+        }
+
+        .match-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .match-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .project-description {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: rgba(99, 102, 241, 0.03);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .project-description strong {
+            color: var(--dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .skills-section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .skill-required {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .skill-matching {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .skill-missing {
+            background: rgba(239, 68, 68, 0.1);
+            color: #991b1b;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .suggestions-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(251, 191, 36, 0.05) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+            margin-bottom: 20px;
+        }
+
+        .suggestions-title {
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .suggestions-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .suggestions-list li {
+            padding: 8px 0;
+            color: #78350f;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .suggestions-list li::before {
+            content: '💡';
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .technologies-box {
+            background: rgba(99, 102, 241, 0.03);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .technologies-box strong {
+            color: var(--dark);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .delete-btn {
+            padding: 12px 24px;
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 16px;
+            padding: 80px 40px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            margin-bottom: 24px;
+            opacity: 0.6;
+        }
+
+        .empty-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .empty-text {
+            color: var(--gray);
+            margin-bottom: 32px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .add-btn {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .project-header {
+                flex-direction: column;
+            }
+
+            .match-indicator {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .project-title {
+                font-size: 1.2rem;
+            }
+
+            .empty-state {
+                padding: 60px 30px;
+            }
+
+            .empty-icon {
+                font-size: 4rem;
+            }
+
+            .empty-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>🚀</span>
+            <span>AI Work Sync</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+<!--            <a href="{{ url_for('learning_tracker') }}"><i class="fas fa-book"></i> Add Learning</a>-->
+<!--            <a href="{{ url_for('course_view') }}"><i class="fas fa-graduation-cap"></i> My Courses</a>-->
+            <a href="{{ url_for('project_tracker') }}"><i class="fas fa-project-diagram"></i> Add Project</a>
+            <a href="{{ url_for('project_view') }}" class="active"><i class="fas fa-tasks"></i> My Projects</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <div class="header-content">
+                <h1><i class="fas fa-briefcase"></i> My Projects</h1>
+                <p>View your projects with AI-powered skill matching and insights</p>
+            </div>
+<!--            <a href="{{ url_for('project_tracker') }}" class="add-project-btn">-->
+<!--                <i class="fas fa-plus-circle"></i>-->
+<!--                <span>Add New Project</span>-->
+<!--            </a>-->
+        </div>
+
+        {% if projects %}
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title-section">
+                        <h2 class="project-title">{{ project.title }}</h2>
+                        <div class="project-meta">
+                            <span class="meta-badge type-badge"><i class="fas fa-folder"></i> {{ project.type }}</span>
+                            <span class="meta-badge status-badge {% if project.status == 'Completed' %}completed{% endif %}">
+                                <i class="fas fa-{% if project.status == 'Completed' %}check-circle{% else %}clock{% endif %}"></i>
+                                {{ project.status }}
+                            </span>
+                            <span class="meta-badge complexity-badge"><i class="fas fa-cog"></i> {{ project.complexity }}</span>
+                            <span class="meta-badge date-badge"><i class="fas fa-calendar"></i> {{ project.created_at }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-indicator">
+                    <div class="match-circle {% if project.match_percentage >= 70 %}high{% elif project.match_percentage >= 40 %}medium{% else %}low{% endif %}">
+                        {{ project.match_percentage }}%
+                    </div>
+                    <div class="match-info">
+                        <div class="match-title">
+                            <i class="fas fa-bullseye"></i>
+                            Skill Match Score
+                        </div>
+                        <div class="match-subtitle">
+                            Your learning matches {{ project.match_percentage }}% of this project's requirements
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-description">
+                    <strong><i class="fas fa-file-alt"></i> Description</strong>
+                    {{ project.description }}
+                </div>
+
+                {% if project.technologies %}
+                <div class="technologies-box">
+                    <strong><i class="fas fa-tools"></i> Technologies</strong>
+                    {{ project.technologies }}
+                </div>
+                {% endif %}
+
+                {% if project.required_skills %}
+                <div class="skills-section">
+                    <div class="section-title"><i class="fas fa-bullseye"></i> Required Skills</div>
+                    <div class="skills-grid">
+                        {% for skill in project.required_skills %}
+                        <span class="skill-tag skill-required">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if project.matching_skills %}
+                <div class="skills-section">
+                    <div class="section-title"><i class="fas fa-check-circle"></i> Skills You Have</div>
+                    <div class="skills-grid">
+                        {% for skill in project.matching_skills %}
+                        <span class="skill-tag skill-matching">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if project.missing_skills %}
+                <div class="skills-section">
+                    <div class="section-title"><i class="fas fa-graduation-cap"></i> Skills to Learn</div>
+                    <div class="skills-grid">
+                        {% for skill in project.missing_skills %}
+                        <span class="skill-tag skill-missing">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if project.suggestions %}
+                <div class="suggestions-box">
+                    <div class="suggestions-title">
+                        <i class="fas fa-lightbulb"></i> AI Suggestions
+                    </div>
+                    <ul class="suggestions-list">
+                        {% for suggestion in project.suggestions %}
+                        <li>{{ suggestion }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if project.technical_areas %}
+                <div class="skills-section">
+                    <div class="section-title"><i class="fas fa-code"></i> Technical Areas</div>
+                    <div class="skills-grid">
+                        {% for area in project.technical_areas %}
+                        <span class="skill-tag skill-required">{{ area }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="action-buttons">
+                    <a href="{{ url_for('delete_project', project_id=project.id) }}"
+                       class="delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this project?')">
+                        <i class="fas fa-trash-alt"></i> Delete Project
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-briefcase"></i></div>
+            <h2 class="empty-title">No Projects Yet</h2>
+            <p class="empty-text">Start tracking your real-world projects and see how they connect with your learning!</p>
+            <a href="{{ url_for('project_tracker') }}" class="add-btn">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add Your First Project</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        setTimeout(() => {
+            const messages = document.querySelectorAll('.flash-message');
+            messages.forEach(msg => {
+                msg.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => msg.remove(), 300);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

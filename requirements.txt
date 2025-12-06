@@ -1,0 +1,9 @@
+flask
+psycopg2-binary
+gunicorn
+werkzeug
+pypdf
+python-docx
+google-generativeai
+apscheduler
+email-validator

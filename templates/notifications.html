@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - AI Work Sync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f9fc;
+            color: #2d3748;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+            background: #f0f2ff;
+        }
+
+        .nav-links a.active {
+            color: #6366f1;
+            background: #f0f2ff;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            color: #1a202c;
+            font-weight: 700;
+        }
+
+        .notification-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+
+        .notification-list {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .notification-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f8f9fc;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item.unread {
+            background: #f0f9ff;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .notification-message {
+            color: #4a5568;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .notification-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 11px;
+            color: #718096;
+        }
+
+        .notification-type {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .notification-item:hover .notification-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #f8f9fc;
+        }
+
+        .action-btn.delete:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state-text {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .mark-all-read {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .mark-all-read:hover {
+            background: #5b5cdd;
+        }
+
+        /* Notification type colors */
+        .type-learning { background: #dbeafe; color: #1e40af; }
+        .type-skill_match { background: #d1fae5; color: #065f46; }
+        .type-skill_gap { background: #fef3c7; color: #92400e; }
+        .type-course_completed { background: #f0f9ff; color: #0369a1; }
+        .type-deadline { background: #fee2e2; color: #dc2626; }
+        .type-recommendation { background: #f3e8ff; color: #7c3aed; }
+        .type-project { background: #ecfdf5; color: #047857; }
+        .type-team { background: #eff6ff; color: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🚀 AI Work Sync</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('notifications') }}" class="active">Notifications</a>
+            <a href="{{ url_for('notification_settings') }}">Settings</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="page-title">Smart Notifications</h1>
+            <button class="mark-all-read" onclick="markAllAsRead()">Mark All as Read</button>
+        </div>
+
+        <div class="notification-filters">
+            <button class="filter-btn active" onclick="filterNotifications('all')">All</button>
+            <button class="filter-btn" onclick="filterNotifications('unread')">Unread</button>
+            <button class="filter-btn" onclick="filterNotifications('learning')">Learning</button>
+            <button class="filter-btn" onclick="filterNotifications('project')">Projects</button>
+            <button class="filter-btn" onclick="filterNotifications('team')">Team</button>
+        </div>
+
+        <div class="notification-list" id="notificationList">
+            {% if notifications %}
+                {% for notification in notifications %}
+                <div class="notification-item {% if not notification.is_read %}unread{% endif %}"
+                     data-type="{{ notification.notification_type }}"
+                     onclick="markAsRead({{ notification.id }})">
+                    <div class="notification-icon type-{{ notification.notification_type }}">
+                        {% if notification.notification_type == 'learning' %} 📚
+                        {% elif notification.notification_type == 'skill_match' %} 🎯
+                        {% elif notification.notification_type == 'skill_gap' %} ⚠️
+                        {% elif notification.notification_type == 'course_completed' %} 🎓
+                        {% elif notification.notification_type == 'deadline' %} ⏰
+                        {% elif notification.notification_type == 'recommendation' %} 💡
+                        {% elif notification.notification_type == 'project' %} 💼
+                        {% elif notification.notification_type == 'team' %} 👥
+                        {% else %} 🔔 {% endif %}
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">{{ notification.title }}</div>
+                        <div class="notification-message">{{ notification.message }}</div>
+                        <div class="notification-meta">
+                            <span>{{ notification.created_at }}</span>
+                            <span class="notification-type type-{{ notification.notification_type }}">
+                                {{ notification.notification_type|replace('_', ' ')|title }}
+                            </span>
+                            {% if notification.priority == 'high' %}
+                            <span style="color: #dc2626;">🔥 High Priority</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="action-btn delete" onclick="deleteNotification({{ notification.id }}, event)">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">🔔</div>
+                    <div class="empty-state-text">No notifications yet</div>
+                    <div style="color: #718096; font-size: 13px;">
+                        You'll receive smart notifications about your learning progress, projects, and team activities.
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function filterNotifications(type) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter notifications
+            const notifications = document.querySelectorAll('.notification-item');
+            notifications.forEach(notification => {
+                if (type === 'all') {
+                    notification.style.display = 'flex';
+                } else if (type === 'unread') {
+                    notification.style.display = notification.classList.contains('unread') ? 'flex' : 'none';
+                } else {
+                    notification.style.display = notification.dataset.type === type ? 'flex' : 'none';
+                }
+            });
+        }
+
+        function markAsRead(notificationId) {
+            fetch(`/notifications/${notificationId}/read`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(response => {
+                if (response.ok) {
+                    // Remove unread styling
+                    const notification = document.querySelector(`[onclick="markAsRead(${notificationId})"]`);
+                    notification.classList.remove('unread');
+                    notification.style.background = 'white';
+                }
+            });
+        }
+
+        function markAllAsRead() {
+            fetch('/notifications/mark_all_read', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(response => {
+                if (response.ok) {
+                    // Remove unread styling from all notifications
+                    document.querySelectorAll('.notification-item.unread').forEach(item => {
+                        item.classList.remove('unread');
+                        item.style.background = 'white';
+                    });
+                }
+            });
+        }
+
+        function deleteNotification(notificationId, event) {
+            event.stopPropagation(); // Prevent triggering markAsRead
+            if (confirm('Are you sure you want to delete this notification?')) {
+                fetch(`/notifications/${notificationId}/delete`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        // Remove notification from DOM
+                        const notification = document.querySelector(`[onclick="markAsRead(${notificationId})"]`);
+                        notification.style.display = 'none';
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

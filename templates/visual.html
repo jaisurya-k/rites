@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Knowledge Map - AI Work Sync</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.12);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .header-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .header-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 24px;
+        }
+
+        .canvas-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .canvas-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 10px 16px;
+            background: white;
+            color: var(--gray);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .control-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .control-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        #networkCanvas {
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            cursor: grab;
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(to bottom, #fafafa, #ffffff);
+        }
+
+        #networkCanvas:active {
+            cursor: grabbing;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: rgba(99, 102, 241, 0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .legend-text {
+            font-size: 0.85rem;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .legend-text strong {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+        }
+
+        .recommendation-card h4 {
+            color: var(--dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .recommendation-card p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .node-details {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-section {
+            margin-bottom: 16px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 4px;
+            font-weight: 500;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 600px;
+            font-size: 1.1rem;
+            color: var(--primary);
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .spinner {
+            border: 4px solid var(--light-gray);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tooltip {
+            position: fixed;
+            background: rgba(30, 41, 59, 0.95);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+            max-width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            #networkCanvas {
+                height: 400px;
+            }
+
+            .canvas-controls {
+                gap: 6px;
+            }
+
+            .control-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>🚀</span>
+            <span>AI Work Sync</span>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+<!--            <a href="/learning_tracker"><i class="fas fa-book"></i> Add Learning</a>-->
+<!--            <a href="/course_view"><i class="fas fa-graduation-cap"></i> My Courses</a>-->
+<!--            <a href="/project_tracker"><i class="fas fa-project-diagram"></i> Add Project</a>-->
+<!--            <a href="/project_view"><i class="fas fa-tasks"></i> My Projects</a>-->
+            <a href="/visual_map" class="active"><i class="fas fa-project-diagram"></i> Knowledge Map</a>
+<!--            <a href="/ai_mentor"><i class="fas fa-robot"></i> AI Mentor</a>-->
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header-section">
+            <h1 class="header-title">
+                <i class="fas fa-brain"></i>
+                Visual Knowledge Map
+
+            </h1>
+            <p class="header-subtitle">
+                Interactive visualization of your skills, learning progress, and project connections
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value" id="totalSkills">0</div>
+                <div class="stat-label">Total Skills</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="appliedSkills">0</div>
+                <div class="stat-label">Skills Applied</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="connections">0</div>
+                <div class="stat-label">Connections</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="canvas-section">
+                <div class="canvas-controls">
+                    <button class="control-btn active" onclick="setFilter('all')" id="filterAll">
+                        <i class="fas fa-globe"></i> All
+                    </button>
+                    <button class="control-btn" onclick="setFilter('applied')" id="filterApplied">
+                        <i class="fas fa-check-circle"></i> Applied Skills
+                    </button>
+                    <button class="control-btn" onclick="setFilter('unused')" id="filterUnused">
+                        <i class="fas fa-lightbulb"></i> Unused Skills
+                    </button>
+                    <button class="control-btn" onclick="setFilter('projects')" id="filterProjects">
+                        <i class="fas fa-briefcase"></i> Projects Only
+                    </button>
+                    <button class="control-btn" onclick="zoomIn()">
+                        <i class="fas fa-search-plus"></i> Zoom In
+                    </button>
+                    <button class="control-btn" onclick="zoomOut()">
+                        <i class="fas fa-search-minus"></i> Zoom Out
+                    </button>
+                    <button class="control-btn" onclick="resetView()">
+                        <i class="fas fa-sync-alt"></i> Reset
+                    </button>
+                </div>
+                <div id="loadingDiv" class="loading">
+                    <div class="spinner"></div>
+                    <span>Generating AI Knowledge Map...</span>
+                </div>
+                <canvas id="networkCanvas" style="display:none;"></canvas>
+            </div>
+
+            <div class="sidebar">
+                <div class="info-card">
+                    <h3><i class="fas fa-palette"></i> Legend</h3>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #10b981;"></div>
+                        <div class="legend-text"><strong>Green:</strong> Applied in Projects</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3b82f6;"></div>
+                        <div class="legend-text"><strong>Blue:</strong> Learned Only</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f59e0b;"></div>
+                        <div class="legend-text"><strong>Orange:</strong> Project Required</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #8b5cf6;"></div>
+                        <div class="legend-text"><strong>Purple:</strong> Projects</div>
+                    </div>
+                </div>
+
+                <div class="info-card" id="recommendationsCard">
+                    <h3><i class="fas fa-lightbulb"></i> AI Recommendations</h3>
+                    <div id="recommendationsList"></div>
+                </div>
+
+                <div class="info-card" id="nodeDetailsCard" style="display:none;">
+                    <h3><i class="fas fa-info-circle"></i> Node Details</h3>
+                    <div id="nodeDetailsContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        let nodes = [];
+        let links = [];
+        let canvas, ctx;
+        let zoomLevel = 1;
+        let offsetX = 0, offsetY = 0;
+        let isDragging = false;
+        let dragStartX = 0, dragStartY = 0;
+        let selectedNode = null;
+        let filterMode = 'all';
+        let animationFrame = null;
+
+        // Fetch data from Flask backend
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/knowledge_map_data');
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                return null;
+            }
+        }
+
+        // Initialize canvas
+        function initCanvas() {
+            canvas = document.getElementById('networkCanvas');
+            ctx = canvas.getContext('2d');
+
+            // Set canvas size
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth - 48;
+            canvas.height = 600;
+
+            // Center offset
+            offsetX = canvas.width / 2;
+            offsetY = canvas.height / 2;
+
+            // Mouse events
+            canvas.addEventListener('mousedown', handleMouseDown);
+            canvas.addEventListener('mousemove', handleMouseMove);
+            canvas.addEventListener('mouseup', handleMouseUp);
+            canvas.addEventListener('mouseleave', handleMouseUp);
+            canvas.addEventListener('wheel', handleWheel);
+            canvas.addEventListener('click', handleClick);
+        }
+
+        // Generate knowledge map
+        async function generateKnowledgeMap() {
+            const data = await fetchData();
+
+            if (!data) {
+                // Use demo data if API fails
+                data = generateDemoData();
+            }
+
+            processData(data);
+            updateStats();
+            generateRecommendations();
+
+            document.getElementById('loadingDiv').style.display = 'none';
+            canvas.style.display = 'block';
+
+            animate();
+        }
+
+        function generateDemoData() {
+            return {
+                courses: [
+                    { title: "Python Programming", skills: ["Python", "Programming", "Problem Solving"], difficulty: "Beginner" },
+                    { title: "Web Development", skills: ["Flask", "Python", "HTML", "CSS"], difficulty: "Intermediate" },
+                    { title: "Machine Learning", skills: ["ML", "Python", "NumPy", "Pandas"], difficulty: "Advanced" },
+                    { title: "Database Design", skills: ["SQL", "PostgreSQL", "Database"], difficulty: "Intermediate" }
+                ],
+                projects: [
+                    { title: "AI Work Sync", skills: ["Flask", "Python", "PostgreSQL", "HTML"], type: "Web App" },
+                    { title: "ML Dashboard", skills: ["Python", "ML", "NumPy", "Pandas"], type: "Data Science" }
+                ]
+            };
+        }
+
+        function processData(data) {
+            nodes = [];
+            links = [];
+
+            const skillMap = new Map();
+            const centerX = 0;
+            const centerY = 0;
+
+            // Process courses
+            data.courses.forEach(course => {
+                course.skills.forEach(skill => {
+                    if (!skillMap.has(skill)) {
+                        skillMap.set(skill, {
+                            courses: [],
+                            projects: [],
+                            difficulty: course.difficulty
+                        });
+                    }
+                    skillMap.get(skill).courses.push(course.title);
+                });
+            });
+
+            // Process projects
+            data.projects.forEach(project => {
+                project.skills.forEach(skill => {
+                    if (!skillMap.has(skill)) {
+                        skillMap.set(skill, { courses: [], projects: [], difficulty: "Intermediate" });
+                    }
+                    skillMap.get(skill).projects.push(project.title);
+                });
+            });
+
+            // Create skill nodes
+            const skills = Array.from(skillMap.keys());
+            const radius = 250;
+
+            skills.forEach((skill, index) => {
+                const angle = (index / skills.length) * 2 * Math.PI;
+                const info = skillMap.get(skill);
+
+                nodes.push({
+                    id: skill,
+                    label: skill,
+                    x: centerX + radius * Math.cos(angle),
+                    y: centerY + radius * Math.sin(angle),
+                    vx: 0,
+                    vy: 0,
+                    size: 15 + (info.courses.length * 3) + (info.projects.length * 5),
+                    color: getNodeColor(info),
+                    type: info.projects.length > 0 ? 'applied' : 'learned',
+                    courses: info.courses,
+                    projects: info.projects,
+                    difficulty: info.difficulty
+                });
+            });
+
+            // Create project nodes
+            data.projects.forEach((project, index) => {
+                const angle = (index / data.projects.length) * 2 * Math.PI;
+                nodes.push({
+                    id: `project-${project.title}`,
+                    label: project.title,
+                    x: centerX + 100 * Math.cos(angle),
+                    y: centerY + 100 * Math.sin(angle),
+                    vx: 0,
+                    vy: 0,
+                    size: 30,
+                    color: '#8b5cf6',
+                    type: 'project',
+                    projectType: project.type,
+                    skills: project.skills
+                });
+            });
+
+            // Create links
+            data.courses.forEach(course => {
+                for (let i = 0; i < course.skills.length; i++) {
+                    for (let j = i + 1; j < course.skills.length; j++) {
+                        links.push({
+                            source: course.skills[i],
+                            target: course.skills[j],
+                            type: 'learning'
+                        });
+                    }
+                }
+            });
+
+            data.projects.forEach(project => {
+                project.skills.forEach(skill => {
+                    links.push({
+                        source: `project-${project.title}`,
+                        target: skill,
+                        type: 'application'
+                    });
+                });
+            });
+        }
+
+        function getNodeColor(info) {
+            if (info.projects.length > 0 && info.courses.length > 0) {
+                return '#10b981'; // Green - Applied
+            } else if (info.courses.length > 0) {
+                return '#3b82f6'; // Blue - Learned
+            } else {
+                return '#f59e0b'; // Orange - Required
+            }
+        }
+
+        function updateStats() {
+            const totalSkills = nodes.filter(n => n.type !== 'project').length;
+            const appliedSkills = nodes.filter(n => n.type === 'applied').length;
+            const connections = links.length;
+
+            document.getElementById('totalSkills').textContent = totalSkills;
+            document.getElementById('appliedSkills').textContent = appliedSkills;
+            document.getElementById('connections').textContent = connections;
+        }
+
+        function generateRecommendations() {
+            const recommendations = [];
+
+            const unusedSkills = nodes.filter(n => n.type === 'learned' && n.projects.length === 0);
+            if (unusedSkills.length > 0) {
+                recommendations.push({
+                    icon: '🎯',
+                    title: 'Apply Your Knowledge',
+                    description: `You've learned ${unusedSkills[0].label} but haven't applied it yet. Start a project to practice!`
+                });
+            }
+
+            const pythonNode = nodes.find(n => n.id === 'Python');
+            if (pythonNode && !nodes.find(n => n.id === 'Django')) {
+                recommendations.push({
+                    icon: '📚',
+                    title: 'Expand Web Skills',
+                    description: 'Since you know Flask and Python, learning Django would complement your skillset.'
+                });
+            }
+
+            if (nodes.find(n => n.id === 'ML') && !nodes.find(n => n.id === 'Deep Learning')) {
+                recommendations.push({
+                    icon: '🚀',
+                    title: 'Level Up Your AI',
+                    description: 'Ready for Deep Learning? Your ML foundation makes this the perfect next step.'
+                });
+            }
+
+            recommendations.push({
+                icon: '💡',
+                title: 'Keep Building',
+                description: 'The more you connect learning with projects, the stronger your knowledge becomes!'
+            });
+
+            const recList = document.getElementById('recommendationsList');
+            recList.innerHTML = recommendations.map(rec => `
+                <div class="recommendation-card">
+                    <h4>${rec.icon} ${rec.title}</h4>
+                    <p>${rec.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.translate(offsetX, offsetY);
+            ctx.scale(zoomLevel, zoomLevel);
+
+            // Draw links
+            const filteredLinks = links.filter(link => {
+                const sourceNode = nodes.find(n => n.id === link.source);
+                const targetNode = nodes.find(n => n.id === link.target);
+                return sourceNode && targetNode && isNodeVisible(sourceNode) && isNodeVisible(targetNode);
+            });
+
+            filteredLinks.forEach(link => {
+                const sourceNode = nodes.find(n => n.id === link.source);
+                const targetNode = nodes.find(n => n.id === link.target);
+
+                if (sourceNode && targetNode) {
+                    ctx.beginPath();
+                    ctx.moveTo(sourceNode.x, sourceNode.y);
+                    ctx.lineTo(targetNode.x, targetNode.y);
+                    ctx.strokeStyle = link.type === 'application' ? 'rgba(139, 92, 246, 0.3)' : 'rgba(100, 100, 100, 0.2)';
+                    ctx.lineWidth = link.type === 'application' ? 2 : 1;
+                    ctx.stroke();
+                }
+            });
+
+            // Draw nodes
+            const filteredNodes = nodes.filter(isNodeVisible);
+
+            filteredNodes.forEach(node => {
+                // Draw node circle
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.size, 0, 2 * Math.PI);
+                ctx.fillStyle = node.color;
+                ctx.fill();
+
+                if (selectedNode && selectedNode.id === node.id) {
+                    ctx.strokeStyle = '#6366f1';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                }
+
+                // Draw label
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 11px Inter, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillText(node.label, node.x, node.y + node.size + 5);
+            });
+
+            ctx.restore();
+        }
+
+        function isNodeVisible(node) {
+            if (filterMode === 'all') return true;
+            if (filterMode === 'applied') return node.type === 'applied' || node.type === 'project';
+            if (filterMode === 'unused') return node.type === 'learned';
+            if (filterMode === 'projects') return node.type === 'project';
+            return true;
+        }
+
+        function animate() {
+            // Simple physics simulation
+            const alpha = 0.02;
+
+            // Apply forces
+            links.forEach(link => {
+                const sourceNode = nodes.find(n => n.id === link.source);
+                const targetNode = nodes.find(n => n.id === link.target);
+
+                if (sourceNode && targetNode) {
+                    const dx = targetNode.x - sourceNode.x;
+                    const dy = targetNode.y - sourceNode.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const targetDistance = 100;
+                    const force = (distance - targetDistance) * alpha;
+
+                    const fx = (dx / distance) * force;
+                    const fy = (dy / distance) * force;
+
+                    sourceNode.vx += fx;
+                    sourceNode.vy += fy;
+                    targetNode.vx -= fx;
+                    targetNode.vy -= fy;
+                }
+            });
+
+            // Repulsion between nodes
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[j].x - nodes[i].x;
+                    const dy = nodes[j].y - nodes[i].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        const force = 50 / (distance * distance);
+                        const fx = (dx / distance) * force;
+                        const fy = (dy / distance) * force;
+
+                        nodes[i].vx -= fx;
+                        nodes[i].vy -= fy;
+                        nodes[j].vx += fx;
+                        nodes[j].vy += fy;
+                    }
+                }
+            }
+
+            // Update positions
+            nodes.forEach(node => {
+                node.x += node.vx;
+                node.y += node.vy;
+                node.vx *= 0.9;
+                node.vy *= 0.9;
+            });
+
+            draw();
+            animationFrame = requestAnimationFrame(animate);
+        }
+
+        function handleMouseDown(e) {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = (e.clientX - rect.left - offsetX) / zoomLevel;
+            const mouseY = (e.clientY - rect.top - offsetY) / zoomLevel;
+
+            const clickedNode = nodes.find(node => {
+                const dx = node.x - mouseX;
+                const dy = node.y - mouseY;
+                return Math.sqrt(dx * dx + dy * dy) < node.size;
+            });
+
+            if (!clickedNode) {
+                isDragging = true;
+                dragStartX = e.clientX - offsetX;
+                dragStartY = e.clientY - offsetY;
+            }
+        }
+
+        function handleMouseMove(e) {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = (e.clientX - rect.left - offsetX) / zoomLevel;
+            const mouseY = (e.clientY - rect.top - offsetY) / zoomLevel;
+
+            if (isDragging) {
+                offsetX = e.clientX - dragStartX;
+                offsetY = e.clientY - dragStartY;
+                return;
+            }
+
+            // Show tooltip
+            const hoveredNode = nodes.find(node => {
+                const dx = node.x - mouseX;
+                const dy = node.y - mouseY;
+                return Math.sqrt(dx * dx + dy * dy) < node.size;
+            });
+
+            const tooltip = document.getElementById('tooltip');
+            if (hoveredNode) {
+                tooltip.style.display = 'block';
+                tooltip.style.left = e.clientX + 10 + 'px';
+                tooltip.style.top = e.clientY + 10 + 'px';
+                tooltip.innerHTML = `<strong>${hoveredNode.label}</strong><br>${hoveredNode.courses?.length || 0} courses, ${hoveredNode.projects?.length || 0} projects`;
+            } else {
+                tooltip.style.display = 'none';
+            }
+        }
+
+        function handleMouseUp() {
+            isDragging = false;
+        }
+
+        function handleWheel(e) {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            zoomLevel = Math.max(0.5, Math.min(3, zoomLevel * delta));
+        }
+
+        function handleClick(e) {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = (e.clientX - rect.left - offsetX) / zoomLevel;
+            const mouseY = (e.clientY - rect.top - offsetY) / zoomLevel;
+
+            const clickedNode = nodes.find(node => {
+                const dx = node.x - mouseX;
+                const dy = node.y - mouseY;
+                return Math.sqrt(dx * dx + dy * dy) < node.size;
+            });
+
+            if (clickedNode) {
+                selectedNode = clickedNode;
+                showNodeDetails(clickedNode);
+            }
+        }
+
+        function showNodeDetails(node) {
+            const detailsCard = document.getElementById('nodeDetailsCard');
+            const detailsContent = document.getElementById('nodeDetailsContent');
+
+            detailsCard.style.display = 'block';
+
+            let html = `
+                <div class="detail-section">
+                    <div class="detail-label">Name</div>
+                    <div class="detail-value"><strong>${node.label}</strong></div>
+                </div>
+            `;
+
+            if (node.type === 'project') {
+                html += `
+                    <div class="detail-section">
+                        <div class="detail-label">Type</div>
+                        <div class="detail-value">${node.projectType || 'Project'}</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Required Skills</div>
+                        <div class="detail-value">
+                            ${node.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="detail-section">
+                        <div class="detail-label">Type</div>
+                        <div class="detail-value">${node.type === 'applied' ? 'Applied Skill ✅' : 'Learned Skill 📚'}</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Difficulty</div>
+                        <div class="detail-value">${node.difficulty || 'Intermediate'}</div>
+                    </div>
+                `;
+
+                if (node.courses && node.courses.length > 0) {
+                    html += `
+                        <div class="detail-section">
+                            <div class="detail-label">Learned From (${node.courses.length})</div>
+                            <div class="detail-value">
+                                ${node.courses.map(c => `<div style="margin: 5px 0;">📖 ${c}</div>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (node.projects && node.projects.length > 0) {
+                    html += `
+                        <div class="detail-section">
+                            <div class="detail-label">Used In Projects (${node.projects.length})</div>
+                            <div class="detail-value">
+                                ${node.projects.map(p => `<div style="margin: 5px 0;">💼 ${p}</div>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (node.type === 'learned') {
+                    html += `
+                        <div class="detail-section">
+                            <div class="detail-value" style="color: #f59e0b;">
+                                💡 This skill hasn't been applied to any project yet. Start building something!
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            detailsContent.innerHTML = html;
+        }
+
+        function setFilter(mode) {
+            filterMode = mode;
+
+            // Update button states
+            document.querySelectorAll('.control-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const activeBtn = document.getElementById(`filter${mode.charAt(0).toUpperCase() + mode.slice(1)}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        function zoomIn() {
+            zoomLevel = Math.min(3, zoomLevel * 1.2);
+        }
+
+        function zoomOut() {
+            zoomLevel = Math.max(0.5, zoomLevel * 0.8);
+        }
+
+        function resetView() {
+            zoomLevel = 1;
+            offsetX = canvas.width / 2;
+            offsetY = canvas.height / 2;
+            selectedNode = null;
+            document.getElementById('nodeDetailsCard').style.display = 'none';
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            initCanvas();
+            generateKnowledgeMap();
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (canvas) {
+                const container = canvas.parentElement;
+                canvas.width = container.clientWidth - 48;
+                canvas.height = 600;
+                offsetX = canvas.width / 2;
+                offsetY = canvas.height / 2;
+            }
+        });
+    </script>
+</body>
+</html>

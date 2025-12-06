@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AI Work Sync Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(135deg, #4f6df5, #8b5cf6);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .particle:nth-child(4) {
+            width: 50px;
+            height: 50px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 6s;
+        }
+
+        .particle:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 50%;
+            left: 50%;
+            animation-delay: 8s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.15;
+            }
+            25% {
+                transform: translate(30px, -50px) rotate(90deg);
+                opacity: 0.25;
+            }
+            50% {
+                transform: translate(-20px, -80px) rotate(180deg);
+                opacity: 0.15;
+            }
+            75% {
+                transform: translate(40px, -40px) rotate(270deg);
+                opacity: 0.25;
+            }
+        }
+
+        .container {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(79, 109, 245, 0.15), 0 0 0 1px rgba(79, 109, 245, 0.05);
+            animation: fadeInScale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 95vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #4f6df5 0%, #8b5cf6 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated gradient overlay */
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotateGradient 15s linear infinite;
+        }
+
+        @keyframes rotateGradient {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .left-panel > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            margin-right: 12px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .panel-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            animation: slideInLeft 0.8s ease 0.2s both;
+        }
+
+        .panel-description {
+            font-size: 15px;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            animation: slideInLeft 0.8s ease 0.3s both;
+        }
+
+        .features {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            opacity: 0;
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        .features li:nth-child(1) { animation-delay: 0.4s; }
+        .features li:nth-child(2) { animation-delay: 0.5s; }
+        .features li:nth-child(3) { animation-delay: 0.6s; }
+        .features li:nth-child(4) { animation-delay: 0.7s; }
+        .features li:nth-child(5) { animation-delay: 0.8s; }
+
+        .features i {
+            margin-right: 10px;
+            color: #a8c6ff;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .features li:hover i {
+            transform: scale(1.3) rotate(360deg);
+        }
+
+        .right-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .form-header {
+            margin-bottom: 25px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #4f6df5, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            z-index: 2;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            background-color: #f8fafc;
+        }
+
+        .input-with-icon input {
+            padding-left: 38px;
+        }
+
+        textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0aec0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 14px;
+            padding-right: 35px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4f6df5;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(79, 109, 245, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-with-icon:focus-within i {
+            color: #4f6df5;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #4f6df5;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: #718096;
+            margin-top: 4px;
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4f6df5 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease 0.6s both;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button i {
+            margin-right: 8px;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(79, 109, 245, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            color: #718096;
+            font-size: 14px;
+            animation: fadeIn 0.6s ease 0.7s both;
+        }
+
+        .login-link a {
+            color: #4f6df5;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: linear-gradient(135deg, #4f6df5, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+
+        .login-link a:hover::after {
+            width: 100%;
+        }
+
+        .login-link a:hover {
+            color: #8b5cf6;
+        }
+
+        .flash-messages {
+            margin-bottom: 15px;
+        }
+
+        .flash-message {
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            animation: slideInRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .flash-message i {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .flash-success {
+            background: linear-gradient(135deg, #f0fff4, #e8f5e9);
+            color: #2d7d32;
+            border-left: 4px solid #4caf50;
+        }
+
+        .flash-danger {
+            background: linear-gradient(135deg, #ffebee, #fce4ec);
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+
+        .flash-warning {
+            background: linear-gradient(135deg, #fff8e1, #fff9c4);
+            color: #ef6c00;
+            border-left: 4px solid #ff9800;
+        }
+
+        .flash-info {
+            background: linear-gradient(135deg, #e3f2fd, #e1f5fe);
+            color: #1565c0;
+            border-left: 4px solid #2196f3;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 15px;
+            animation: fadeIn 0.6s ease 0.8s both;
+        }
+
+        .back-home a {
+            color: #718096;
+            text-decoration: none;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .back-home a i {
+            margin-right: 6px;
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-home a:hover {
+            color: #4f6df5;
+            background: rgba(79, 109, 245, 0.05);
+        }
+
+        .back-home a:hover i {
+            transform: translateX(-4px);
+        }
+
+        /* Loading animation */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .loading button::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+                max-height: none;
+                overflow-y: auto;
+            }
+
+            .left-panel {
+                padding: 30px 25px;
+            }
+
+            .right-panel {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+                overflow: auto;
+            }
+
+            .container {
+                max-height: none;
+                overflow-y: auto;
+            }
+
+            .left-panel, .right-panel {
+                padding: 25px 20px;
+            }
+
+            .panel-title {
+                font-size: 24px;
+            }
+
+            .form-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo">
+                <i class="fas fa-robot logo-icon"></i>
+                <span class="logo-text">AI Work Sync</span>
+            </div>
+            <h1 class="panel-title">Join Our AI-Powered Platform</h1>
+            <p class="panel-description">Create your account to begin your learning and productivity journey with AI — manage projects, grow skills, and collaborate efficiently in one platform.</p>
+
+            <ul class="features">
+                <li><i class="fas fa-check-circle"></i> Personalized AI mentor for learning & productivity</li>
+                <li><i class="fas fa-check-circle"></i> Skill-based project recommendations</li>
+                <li><i class="fas fa-check-circle"></i> Team collaboration & shared workspace</li>
+                <li><i class="fas fa-check-circle"></i> Smart tracking of learning and project progress</li>
+                <li><i class="fas fa-check-circle"></i> Productivity insights to help you improve every day</li>
+            </ul>
+
+        </div>
+
+        <div class="right-panel">
+            <div class="form-header">
+                <h2 class="form-title">         Create Account</h2>
+                <p class="form-subtitle">          Join AI Work Sync to enhance your productivity</p>
+            </div>
+
+            <div class="flash-messages">
+                <!-- Flash messages would appear here in a real application -->
+            </div>
+
+            <form method="POST" id="registrationForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name" autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" required placeholder="At least 6 characters" minlength="6" autocomplete="new-password">
+                        <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                    </div>
+                    <span class="helper-text">Minimum 6 characters required</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">I am a...</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select your role</option>
+                        <option value="Student">Student</option>
+                        <option value="Employee">Employee</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="interests">Interests / Domains (Optional)</label>
+                    <textarea id="interests" name="interests" placeholder="e.g., AI, Web Development, Data Science, Marketing, Design"></textarea>
+                    <span class="helper-text">Comma-separated list of your interests</span>
+                </div>
+
+                <button type="submit">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Create Account</span>
+                </button>
+            </form>
+
+            <div class="login-link">
+                 Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+
+            <div class="back-home">
+                <a href="{{ url_for('home') }}">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // Form submission with loading animation
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            // Remove this in production - just for demo
+            // e.preventDefault();
+
+            const button = this.querySelector('button[type="submit"]');
+            button.classList.add('loading');
+            button.innerHTML = '<span>Creating Account...</span>';
+
+            // In real application, remove the setTimeout and let the form submit naturally
+            // setTimeout(() => {
+            //     button.classList.remove('loading');
+            //     button.innerHTML = '<i class="fas fa-user-plus"></i><span>Create Account</span>';
+            // }, 2000);
+        });
+
+        // Add focus effect to labels
+        document.querySelectorAll('input, select, textarea').forEach(element => {
+            element.addEventListener('focus', function() {
+                const label = this.closest('.form-group').querySelector('label');
+                if (label) {
+                    label.style.color = '#4f6df5';
+                }
+            });
+
+            element.addEventListener('blur', function() {
+                const label = this.closest('.form-group').querySelector('label');
+                if (label) {
+                    label.style.color = '#4a5568';
+                }
+            });
+        });
+
+        // Add ripple effect to button
+        document.querySelector('button[type="submit"]').addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+
+            this.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+        });
+    </script>
+</body>
+</html>
